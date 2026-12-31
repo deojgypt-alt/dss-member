@@ -1,0 +1,9 @@
+{
+  "name": "Driver Seva Samithi",
+  "short_name": "DSS App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Driver Seva Samithi ID Card & Welfare Fund App"
+}
