@@ -82,7 +82,7 @@
       </button>
       <button type="button" data-tab="fund" class="tab-btn py-2 px-1.5 rounded-lg bg-slate-800/80 text-slate-200 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer min-w-0 text-center">
         <span class="shrink-0">💚</span>
-        <span class="whitespace-nowrap">ఫండ్ / Fund</span>
+        <span class="whitespace-nowrap">విరాళం / Donation</span>
       </button>
       <button type="button" data-tab="status" class="tab-btn py-2 px-1.5 rounded-lg bg-slate-800/80 text-slate-200 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition cursor-pointer min-w-0 text-center">
         <span class="shrink-0">🪪</span>
@@ -96,22 +96,22 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 pt-4 space-y-3">
-    <!-- Live Admin Notice Banner (auto-hidden when empty) -->
-    <div id="liveNoticeBanner" class="hidden no-print bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl px-4 py-2.5 shadow-sm flex items-center gap-2.5">
-      <span class="text-lg shrink-0">📢</span>
-      <p id="liveNoticeText" class="text-xs font-extrabold leading-snug flex-1"></p>
-    </div>
-    <!-- Compact Zero-Lag Utility Bar: SOS + Blood Donor Finder -->
-    <div class="no-print grid grid-cols-2 gap-2">
-      <button id="btnSosOpen" type="button" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
-        <span>🚨</span><span>Emergency / Road Help</span>
-      </button>
-      <button id="btnOpenBloodFinder" type="button" class="py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 active:scale-[0.99] border border-red-200 text-red-800 text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
-        <span>🩸</span><span>Blood Donor Finder</span>
-      </button>
-    </div>
     <!-- TAB 1: APPLY FORM -->
     <section id="tabApply" class="no-print space-y-5">
+      <!-- Live Admin Notice Banner (only on Apply Form; auto-hidden when empty) -->
+      <div id="liveNoticeBanner" class="hidden no-print bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-2xl px-4 py-2.5 shadow-sm flex items-center gap-2.5">
+        <span class="text-lg shrink-0">📢</span>
+        <p id="liveNoticeText" class="text-xs font-extrabold leading-snug flex-1"></p>
+      </div>
+      <!-- Compact Zero-Lag Utility Bar: SOS + Blood Donor Finder (only on Apply Form) -->
+      <div class="no-print grid grid-cols-2 gap-2">
+        <button id="btnSosOpen" type="button" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>🚨</span><span>Emergency / Road Help</span>
+        </button>
+        <button id="btnOpenBloodFinder" type="button" class="py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 active:scale-[0.99] border border-red-200 text-red-800 text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>🩸</span><span>Blood Donor Finder</span>
+        </button>
+      </div>
       <!-- Visual Guide Banner -->
       <div class="bg-blue-700 text-white rounded-2xl p-4 shadow-md flex items-center gap-3">
         <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl shrink-0">👋</div>
@@ -203,19 +203,47 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="mDistrict" class="block text-sm font-bold text-slate-700 mb-1.5">🏙️ <span id="iLblDistrict">జిల్లా (District) *</span></label>
-            <input id="mDistrict" list="districtSuggestions" type="text" placeholder="ఉదా: Guntur / NTR / Hyderabad" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 text-base font-semibold focus:border-blue-600 focus:outline-none" />
+            <label for="mDistrictSelect" class="block text-sm font-bold text-slate-700 mb-1.5">🏙️ <span id="iLblDistrict">జిల్లా (District) *</span></label>
+            <select id="mDistrictSelect" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base font-semibold focus:border-blue-600 focus:outline-none cursor-pointer">
+              <option value="">-- Select District --</option>
+            </select>
+            <input id="mDistrict" list="districtSuggestions" type="text" placeholder="Enter District name" class="hidden mt-2 w-full px-4 py-3 rounded-xl border-2 border-blue-400 text-base font-semibold focus:border-blue-600 focus:outline-none" />
             <datalist id="districtSuggestions"></datalist>
           </div>
           <div>
-            <label for="mMandal" class="block text-sm font-bold text-slate-700 mb-1.5">📍 <span id="iLblMandal">మండలం / టౌన్ (Mandal) *</span></label>
-            <input id="mMandal" type="text" placeholder="ఉదా: Jaggayyapet / Tenali" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 text-base font-semibold focus:border-blue-600 focus:outline-none" />
+            <label for="mMandalSelect" class="block text-sm font-bold text-slate-700 mb-1.5">📍 <span id="iLblMandal">మండలం / టౌన్ (Mandal) *</span></label>
+            <select id="mMandalSelect" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base font-semibold focus:border-blue-600 focus:outline-none cursor-pointer">
+              <option value="">-- Select Mandal --</option>
+              <option value="__OTHER__">Others (Enter manually)</option>
+            </select>
+            <input id="mMandal" type="text" placeholder="Enter Mandal / Town name" class="hidden mt-2 w-full px-4 py-3 rounded-xl border-2 border-blue-400 text-base font-semibold focus:border-blue-600 focus:outline-none" />
           </div>
         </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label id="mVillageLabel" for="mVillageSelect" class="block text-sm font-bold text-slate-700 mb-1.5">🏡 గ్రామం (Village / Area) *</label>
+            <select id="mVillageSelect" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-base font-semibold focus:border-blue-600 focus:outline-none cursor-pointer">
+              <option value="">-- Select Village --</option>
+              <option value="__OTHER__">Others (Enter manually)</option>
+            </select>
+            <input id="mVillageOther" type="text" placeholder="Enter Village name" class="hidden mt-2 w-full px-4 py-3 rounded-xl border-2 border-blue-400 text-base font-semibold focus:border-blue-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="mPincode" class="block text-sm font-bold text-slate-700 mb-1.5">📮 PIN Code (All Villages Auto-Load)</label>
+            <div class="flex gap-2">
+              <input id="mPincode" type="tel" maxlength="6" inputmode="numeric" placeholder="e.g. 521175" class="flex-1 min-w-0 px-4 py-3.5 rounded-xl border-2 border-slate-300 text-base font-bold tracking-wider focus:border-blue-600 focus:outline-none" />
+              <button id="btnLoadPinVillages" type="button" class="px-3.5 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold whitespace-nowrap cursor-pointer">🔍 Load</button>
+            </div>
+            <p id="pinLoadStatus" class="text-[11px] font-semibold text-slate-500 mt-1">List లో లేకపోతే PIN కొట్టి Load నొక్కండి లేదా Others ఎంచుకోండి.</p>
+          </div>
+        </div>
+
+        <div id="existingPresidentsBox" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50 p-3.5 text-xs space-y-2"></div>
+
         <div>
           <label for="mAddress" class="block text-sm font-bold text-slate-700 mb-1.5">🏠 <span id="iLblAddress">గ్రామం / పూర్తి చిరునామా (Address)</span></label>
-          <textarea id="mAddress" rows="2" placeholder="ఉదా: Adavula Dervi, Guntur" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 text-base font-semibold focus:border-blue-600 focus:outline-none resize-none"></textarea>
+          <textarea id="mAddress" rows="2" placeholder="ఉదా: H.No / Street / Landmark (Optional if Village selected)" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 text-base font-semibold focus:border-blue-600 focus:outline-none resize-none"></textarea>
         </div>
       </div>
 
@@ -248,27 +276,38 @@
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold text-emerald-900 flex items-center gap-2">
             <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center">5</span>
-            <span id="iS5">పేమెంట్ / ఫండ్ (Payment / Fund) *</span>
+            <span id="iS5">పేమెంట్ / విరాళం (Payment / Donation) *</span>
           </h2>
+        </div>
+
+        <div>
+          <label for="mPayRoleSelect" class="block text-sm font-bold text-slate-700 mb-1.5">👤 లెవెల్ / కేటగిరీ ఎంచుకోండి (Select Level / Category) *</label>
+          <select id="mPayRoleSelect" class="w-full px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-white text-slate-900 text-base font-extrabold focus:border-emerald-700 focus:outline-none cursor-pointer">
+            <option value="social_worker">Social Worker — ₹300</option>
+            <option value="mandal_president">Mandal Level — ₹500</option>
+            <option value="district_president">District Level — ₹1000</option>
+            <option value="state_level">State Level — ₹1000</option>
+          </select>
+          <div id="payRolePresWarn" class="hidden mt-2 rounded-xl border-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950"></div>
         </div>
 
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
           <div class="flex flex-col items-center shrink-0 gap-1.5">
             <div class="w-40 h-40 rounded-xl bg-white border-2 border-emerald-500 p-1.5 shadow-sm overflow-hidden">
-              <img src="data:image/png;base64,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" alt="Driver Seva Samithi ₹300 Payment QR" class="w-full h-full object-contain" />
+              <img id="mPayQrImg" src="data:image/png;base64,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" alt="Driver Seva Samithi ₹300 Social Worker Payment QR" class="w-full h-full object-contain" />
             </div>
             <button id="btnSaveQr300" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm cursor-pointer">⬇️ Save ₹300 QR</button>
           </div>
           <div class="text-center sm:text-left space-y-1">
-            <p id="iPayBadge" class="text-sm font-extrabold text-emerald-900">💳 Payment / Fund (తప్పనిసరి / Mandatory)</p>
-            <p id="iPayScan" class="text-xs font-semibold text-slate-700">PhonePe / GPay / Paytm తో QR scan చేసి payment లేదా trust fund పంపండి.</p>
+            <p id="iPayBadge" class="text-sm font-extrabold text-emerald-900">💳 Social Worker — ₹300 (తప్పనిసరి / Mandatory)</p>
+            <p id="iPayScan" class="text-xs font-semibold text-slate-700">PhonePe / GPay / Paytm తో QR scan చేసి payment లేదా donation పంపండి.</p>
             <p id="iPayWarn" class="text-[11px] font-bold text-rose-700">⚠️ Amount & UTR Number ఇవ్వకుండా దరఖాస్తు సబ్మిట్ కాదు.</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="mPayAmount" class="block text-sm font-bold text-slate-700 mb-1.5">💰 Fixed Membership Fee (₹300) *</label>
+            <label id="mPayAmountLabel" for="mPayAmount" class="block text-sm font-bold text-slate-700 mb-1.5">💰 Membership Fee — Social Worker (₹300) *</label>
             <input id="mPayAmount" type="number" value="300" readonly class="w-full px-4 py-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-50 text-emerald-900 text-base font-extrabold cursor-not-allowed focus:outline-none" />
           </div>
           <div>
@@ -321,15 +360,15 @@
       <div class="bg-emerald-700 text-white rounded-2xl p-4 shadow-md flex items-center gap-3">
         <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl shrink-0">💚</div>
         <div class="text-sm leading-snug">
-          <p id="iFundTitle" class="font-extrabold">ట్రస్ట్ ఫండ్ / విరాళం (Payment / Fund)</p>
-          <p id="iFundDesc" class="text-emerald-100 text-xs mt-0.5">సభ్యులైనా కాకపోయినా ఎవరైనా డ్రైవర్ల సంక్షేమం కోసం ఫండ్ పంపవచ్చు.</p>
+          <p id="iFundTitle" class="font-extrabold">విరాళం (Donation)</p>
+          <p id="iFundDesc" class="text-emerald-100 text-xs mt-0.5">సభ్యులైనా కాకపోయినా ఎవరైనా డ్రైవర్ల సంక్షేమం కోసం విరాళం (Donation) పంపవచ్చు.</p>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200 space-y-4">
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col items-center text-center gap-2">
           <div class="w-52 h-52 rounded-2xl bg-white border-2 border-emerald-500 p-2 shadow-md overflow-hidden">
-            <img src="data:image/png;base64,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" alt="Driver Seva Samithi Trust Fund QR" class="w-full h-full object-contain" />
+            <img src="data:image/png;base64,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" alt="Driver Seva Samithi Trust Fund QR" class="w-full h-full object-contain" />
           </div>
           <button id="btnSaveQrFund" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm cursor-pointer">⬇️ Save Fund QR (Any Amount)</button>
           <p id="iFundScan" class="text-xs font-bold text-slate-700">PhonePe / GPay / Paytm తో scan చేసి మీకు ఇష్టమైన amount పంపండి.</p>
@@ -355,11 +394,11 @@
         </div>
 
         <button id="btnSubmitFund" type="button" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold shadow-lg cursor-pointer">
-          💚 <span id="iFundBtn">ఫండ్ వివరాలు పంపండి (Submit Fund)</span>
+          💚 <span id="iFundBtn">విరాళం వివరాలు పంపండి (Submit Donation)</span>
         </button>
 
         <div id="fundSuccessBox" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 text-center text-sm font-extrabold text-emerald-900">
-          🙏 <span id="iFundOk">ధన్యవాదాలు! మీ ఫండ్ వివరాలు అడ్మిన్ గారికి చేరాయి.</span>
+          🙏 <span id="iFundOk">ధన్యవాదాలు! మీ విరాళం (Donation) వివరాలు అడ్మిన్ గారికి చేరాయి.</span>
         </div>
       </div>
     </section>
@@ -477,19 +516,38 @@
   <footer class="no-print max-w-3xl mx-auto px-4 pt-6 pb-8">
     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
       <p id="supportFooterTitle" class="text-xs font-extrabold text-slate-700 text-center uppercase tracking-wider">📞 సహాయం / సంప్రదించండి (Call / WhatsApp Support)</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-900 whitespace-nowrap">+91 9502020511</span>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <a href="tel:+919502020511" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold">📞 Call</a>
-            <a href="https://wa.me/919502020511" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">💬 WhatsApp</a>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="flex flex-col gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-900 leading-tight">SK Mastan Vali</p>
+            <p class="text-[11px] font-bold text-blue-700">Founder &amp; Chairman</p>
+            <p class="text-xs font-extrabold text-slate-800 mt-0.5">+91 9505404201</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="tel:+919505404201" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a href="https://wa.me/919505404201" target="_blank" rel="noopener" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">💬 WhatsApp</a>
           </div>
         </div>
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-900 whitespace-nowrap">+91 9505404201</span>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <a href="tel:+919505404201" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold">📞 Call</a>
-            <a href="https://wa.me/919505404201" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">💬 WhatsApp</a>
+        <div class="flex flex-col gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-900 leading-tight">SK Akbar</p>
+            <p class="text-[11px] font-bold text-blue-700">Wise Chairman, Telangana</p>
+            <p class="text-xs font-extrabold text-slate-800 mt-0.5">+91 9502780618</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="tel:+919502780618" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a href="https://wa.me/919502780618" target="_blank" rel="noopener" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-900 leading-tight">SK Mahammad</p>
+            <p class="text-[11px] font-bold text-blue-700">Office Executive</p>
+            <p class="text-xs font-extrabold text-slate-800 mt-0.5">+91 9502020511</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="tel:+919502020511" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a href="https://wa.me/919502020511" target="_blank" rel="noopener" class="flex-1 text-center px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">💬 WhatsApp</a>
           </div>
         </div>
       </div>
@@ -511,17 +569,33 @@
       <p class="text-xs font-semibold text-slate-600">Highway breakdown, accident, leda urgent help kosam direct ga Call / WhatsApp cheyandi:</p>
       <div class="space-y-2">
         <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-slate-900">+91 9502020511</span>
-          <div class="flex gap-1.5">
-            <a href="tel:+919502020511" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📞 Call</a>
-            <a id="sosWa1" href="https://wa.me/919502020511?text=Emergency%20Road%20Help%20Needed%20-%20DSS%20Member" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">💬 SOS</a>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-slate-900 leading-tight">SK Mastan Vali <span class="text-rose-700">(Founder &amp; Chairman)</span></p>
+            <p class="text-xs font-extrabold text-slate-800">+91 9505404201</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <a href="tel:+919505404201" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a id="sosWa2" href="https://wa.me/919505404201?text=Emergency%20Road%20Help%20Needed%20-%20DSS%20Member" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">💬 SOS</a>
           </div>
         </div>
         <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-slate-900">+91 9505404201</span>
-          <div class="flex gap-1.5">
-            <a href="tel:+919505404201" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📞 Call</a>
-            <a id="sosWa2" href="https://wa.me/919505404201?text=Emergency%20Road%20Help%20Needed%20-%20DSS%20Member" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">💬 SOS</a>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-slate-900 leading-tight">SK Akbar <span class="text-rose-700">(Wise Chairman, TG)</span></p>
+            <p class="text-xs font-extrabold text-slate-800">+91 9502780618</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <a href="tel:+919502780618" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a id="sosWa3" href="https://wa.me/919502780618?text=Emergency%20Road%20Help%20Needed%20-%20DSS%20Member" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">💬 SOS</a>
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-slate-900 leading-tight">SK Mahammad <span class="text-rose-700">(Office Executive)</span></p>
+            <p class="text-xs font-extrabold text-slate-800">+91 9502020511</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <a href="tel:+919502020511" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold">📞 Call</a>
+            <a id="sosWa1" href="https://wa.me/919502020511?text=Emergency%20Road%20Help%20Needed%20-%20DSS%20Member" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">💬 SOS</a>
           </div>
         </div>
       </div>
@@ -859,7 +933,11 @@
       const mobile = document.getElementById("mMobile").value.trim().replace(/\D/g, "");
       const district = document.getElementById("mDistrict").value.trim();
       const mandal = document.getElementById("mMandal").value.trim();
-      const address = document.getElementById("mAddress").value.trim() || [mandal, district].filter(Boolean).join(", ");
+      const villageSelEl = document.getElementById("mVillageSelect");
+      const villageOtherEl = document.getElementById("mVillageOther");
+      const villageVal = villageSelEl ? (villageSelEl.value === "__OTHER__" ? (villageOtherEl ? villageOtherEl.value.trim() : "") : villageSelEl.value.trim()) : "";
+      const rawAddrVal = document.getElementById("mAddress").value.trim();
+      const address = [villageVal, rawAddrVal].filter(Boolean).join(", ") || [mandal, district].filter(Boolean).join(", ");
       const dlNumber = document.getElementById("mDL").value.trim().toUpperCase();
       const aadhaar = document.getElementById("mAadhaar").value.trim();
 
@@ -916,7 +994,9 @@
         showToast(er.idNumber ? `⚠️ Already Registered! ID: ${er.idNumber}` : "⚠️ Already submitted (Pending approval)!");
         return;
       }
-      const payNote = `[PAY:₹${payAmount} | UTR:${payUtr}]`;
+      const payCfg = (typeof currentPayRole !== "undefined" && currentPayRole) ? currentPayRole : { label: "Social Worker", role: "Social Worker", level: "Social Worker", cardTier: "Silver", amount: Number(payAmount) || 300 };
+      const finalPayAmt = String(payCfg.amount);
+      const payNote = `[PAY:₹${finalPayAmt} | UTR:${payUtr}]`;
       const newApp = {
         uid: "app_" + Date.now(),
         name,
@@ -924,21 +1004,21 @@
         state: formState.state,
         district,
         mandal,
-        address: `${address} [PAY:₹${payAmount}|UTR:${payUtr}]`,
-        paymentDetails: `₹${payAmount} | UTR:${payUtr}`,
+        address: `${address} [PAY:₹${finalPayAmt}|UTR:${payUtr}]`,
+        paymentDetails: `${payCfg.label} | ₹${finalPayAmt} | UTR:${payUtr}`,
         blood: formState.blood,
         dlNumber,
         aadhaar,
-        payAmount,
+        payAmount: finalPayAmt,
         payUtr,
         recordType: "member",
         termsAccepted: true,
         photoSrc: formState.photoSrc,
         status: "pending",
         idNumber: "",
-        cardTier: "",
-        level: "",
-        role: "",
+        cardTier: payCfg.cardTier,
+        level: payCfg.level,
+        role: payCfg.role,
         validUpto: "31-12-2027",
         submittedAt: new Date().toISOString().slice(0, 10)
       };
@@ -1585,7 +1665,7 @@
         ? "📞 " + SUPPORT_TITLES.en
         : "📞 " + (SUPPORT_TITLES[code] || SUPPORT_TITLES.te) + " (" + SUPPORT_TITLES.en + ")";
     }
-    const EXTRA_MEMBER_I18N = {"en": {"tabFund": "Fund", "s5": "Payment / Fund *", "payBadge": "Membership Fee: ₹300 (Mandatory)", "payScan": "Scan QR with PhonePe / GPay / Paytm to send payment or trust fund.", "payWarn": "Application cannot be submitted without Amount & UTR Number.", "fundTitle": "Trust Fund / Donation", "fundDesc": "Anyone (member or non-member) can contribute to Driver Welfare.", "fundScan": "Scan with PhonePe / GPay / Paytm to send any amount.", "fundName": "Name *", "fundMob": "Mobile Number *", "fundAmt": "Fund Amount (₹) *", "fundUtr": "UTR / Transaction ID *", "fundBtn": "Submit Fund Details", "fundOk": "Thank you! Your fund details have been sent to Admin.", "termsTitle": "Terms & Conditions Confirmation *", "termsText": "I confirm that all details provided above are true and correct to the best of my knowledge. I agree to abide by the rules & regulations of Driver Seva Samithi, and understand that if I violate them, my membership may be cancelled. ID card will be issued only after Admin verification.", "termsWarn": "Please tick the Terms & Conditions checkbox to submit."}, "te": {"tabFund": "ఫండ్", "s5": "పేమెంట్ / ఫండ్ *", "payBadge": "సభ్యత్వ రుసుము: ₹300 (తప్పనిసరి)", "payScan": "PhonePe / GPay / Paytm తో QR scan చేసి payment లేదా trust fund పంపండి.", "payWarn": "Amount & UTR Number ఇవ్వకుండా దరఖాస్తు సబ్మిట్ కాదు.", "fundTitle": "ట్రస్ట్ ఫండ్ / విరాళం", "fundDesc": "సభ్యులైనా కాకపోయినా ఎవరైనా డ్రైవర్ల సంక్షేమం కోసం ఫండ్ పంపవచ్చు.", "fundScan": "PhonePe / GPay / Paytm తో scan చేసి మీకు ఇష్టమైన amount పంపండి.", "fundName": "పేరు *", "fundMob": "ఫోన్ నంబర్ *", "fundAmt": "ఫండ్ మొత్తం (₹) *", "fundUtr": "UTR / ట్రాన్సాక్షన్ ఐడి *", "fundBtn": "ఫండ్ వివరాలు పంపండి", "fundOk": "ధన్యవాదాలు! మీ ఫండ్ వివరాలు అడ్మిన్ గారికి చేరాయి.", "termsTitle": "నియమ నిబంధనల అంగీకారం *", "termsText": "నేను ఇచ్చిన వివరాలన్నీ నిజమైనవి. డ్రైవర్ సేవ సమితి నియమ నిబంధనలను నేను అంగీకరిస్తున్నాను. నిబంధనలను ఉల్లంఘిస్తే నా సభ్యత్వం (Membership) రద్దు చేయవచ్చని నాకు తెలుసు. అడ్మిన్ పరిశీలన తర్వాతే ఐడీ కార్డు జారీ అవుతుంది.", "termsWarn": "దరఖాస్తు పంపడానికి ముందు నియమ నిబంధనల బాక్స్‌లో టిక్ చేయండి."}, "ta": {"tabFund": "நிதி", "s5": "கட்டணம் / நிதி *", "payBadge": "உறுப்பினர் கட்டணம்: ₹300 (கட்டாயம்)", "payScan": "PhonePe / GPay / Paytm மூலம் QR ஸ்கேன் செய்து கட்டணம் அல்லது நிதி அனுப்பவும்.", "payWarn": "தொகை & UTR எண் இல்லாமல் விண்ணப்பம் சமர்ப்பிக்க முடியாது.", "fundTitle": "அறக்கட்டளை நிதி / நன்கொடை", "fundDesc": "உறுப்பினர் அல்லது உறுப்பினர் அல்லாதவர் யாரும் ஓட்டுநர் நலனுக்காக நிதி அளிக்கலாம்.", "fundScan": "PhonePe / GPay / Paytm மூலம் ஸ்கேன் செய்து விருப்பமான தொகையை அனுப்பவும்.", "fundName": "பெயர் *", "fundMob": "கைபேசி எண் *", "fundAmt": "நிதி தொகை (₹) *", "fundUtr": "UTR / பரிவர்த்தனை எண் *", "fundBtn": "நிதி விவரங்களை அனுப்பவும்", "fundOk": "நன்றி! உங்கள் நிதி விவரங்கள் அட்மினுக்கு அனுப்பப்பட்டன.", "termsTitle": "விதிமுறைகள் மற்றும் நிபந்தனைகள் ஒப்புதல் *", "termsText": "நான் வழங்கிய விவரங்கள் அனைத்தும் உண்மையானவை. டிரைவர் சேவா சமிதியின் விதிமுறைகளை ஏற்கிறேன். விதிகளை மீறினால் என் உறுப்பினர் பதவி ரத்து செய்யப்படலாம் என்பதை அறிவேன்.", "termsWarn": "சமர்ப்பிக்கும் முன் விதிமுறைகள் பெட்டியில் டிக் செய்யவும்."}, "hi": {"tabFund": "फंड", "s5": "भुगतान / फंड *", "payBadge": "सदस्यता शुल्क: ₹300 (अनिवार्य)", "payScan": "PhonePe / GPay / Paytm से QR स्कैन करके भुगतान या ट्रस्ट फंड भेजें।", "payWarn": "राशि और UTR नंबर के बिना आवेदन सबमिट नहीं होगा।", "fundTitle": "ट्रस्ट फंड / दान", "fundDesc": "कोई भी (सदस्य या गैर-सदस्य) चालक कल्याण के लिए फंड दे सकता है।", "fundScan": "PhonePe / GPay / Paytm से स्कैन करके अपनी इच्छानुसार राशि भेजें।", "fundName": "नाम *", "fundMob": "मोबाइल नंबर *", "fundAmt": "फंड राशि (₹) *", "fundUtr": "UTR / ट्रांज़ैक्शन आईडी *", "fundBtn": "फंड विवरण भेजें", "fundOk": "धन्यवाद! आपके फंड का विवरण एडमिन को भेज दिया गया है।", "termsTitle": "नियम और शर्तों की पुष्टि *", "termsText": "मैं पुष्टि करता/करती हूँ कि दी गई सभी जानकारी सही है। मैं ड्राइवर सेवा समिति के नियमों से सहमत हूँ। नियमों का उल्लंघन करने पर मेरी सदस्यता रद्द की जा सकती है। आईडी कार्ड एडमिन सत्यापन के बाद ही जारी होगा।", "termsWarn": "सबमिट करने से पहले नियम और शर्तों के बॉक्स पर टिक करें।"}, "kn": {"tabFund": "ನಿಧಿ", "s5": "ಪಾವತಿ / ನಿಧಿ *", "payBadge": "ಸದಸ್ಯತ್ವ ಶುಲ್ಕ: ₹300 (ಕಡ್ಡಾಯ)", "payScan": "PhonePe / GPay / Paytm ನಿಂದ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿ ಅಥವಾ ನಿಧಿ ಕಳುಹಿಸಿ.", "payWarn": "ಮೊತ್ತ ಮತ್ತು UTR ಸಂಖ್ಯೆ ಇಲ್ಲದೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", "fundTitle": "ಟ್ರಸ್ಟ್ ನಿಧಿ / ದೇಣಿಗೆ", "fundDesc": "ಸದಸ್ಯರು ಅಥವಾ ಇತರರು ಯಾರಾದರೂ ಚಾಲಕರ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ನಿಧಿ ನೀಡಬಹುದು.", "fundScan": "PhonePe / GPay / Paytm ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಇಷ್ಟವಾದ ಮೊತ್ತ ಕಳುಹಿಸಿ.", "fundName": "ಹೆಸರು *", "fundMob": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *", "fundAmt": "ನಿಧಿ ಮೊತ್ತ (₹) *", "fundUtr": "UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆ *", "fundBtn": "ನಿಧಿ ವಿವರಗಳನ್ನು ಕಳುಹಿಸಿ", "fundOk": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನಿಧಿ ವಿವರಗಳು ಅಡ್ಮಿನ್‌ಗೆ ತಲುಪಿವೆ.", "termsTitle": "ನಿಯಮ ಮತ್ತು ಷರತ್ತುಗಳ ಒಪ್ಪಿಗೆ *", "termsText": "ನಾನು ನೀಡಿರುವ ಎಲ್ಲಾ ವಿವರಗಳು ಸತ್ಯವಾಗಿವೆ. ಡ್ರೈವರ್ ಸೇವಾ ಸಮಿತಿಯ ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತೇನೆ. ನಿಯಮಗಳನ್ನು ಉಲ್ಲಂಘಿಸಿದರೆ ನನ್ನ ಸದಸ್ಯತ್ವವನ್ನು ರದ್ದುಗೊಳಿಸಬಹುದು ಎಂದು ನನಗೆ ತಿಳಿದಿದೆ.", "termsWarn": "ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಯಮ ಮತ್ತು ಷರತ್ತುಗಳ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ."}, "ml": {"tabFund": "ഫണ്ട്", "s5": "പേയ്‌മെന്റ് / ഫണ്ട് *", "payBadge": "അംഗത്വ ഫീസ്: ₹300 (നിർബന്ധം)", "payScan": "PhonePe / GPay / Paytm വഴി QR സ്കാൻ ചെയ്ത് പണമോ ഫണ്ടോ അയയ്ക്കുക.", "payWarn": "തുകയും UTR നമ്പറും ഇല്ലാതെ അപേക്ഷ സമർപ്പിക്കാനാവില്ല.", "fundTitle": "ട്രസ്റ്റ് ഫണ്ട് / സംഭാവന", "fundDesc": "ആർക്കും (അംഗം അല്ലെങ്കിലും) ഡ്രൈവർ ക്ഷേമത്തിനായി ഫണ്ട് നൽകാം.", "fundScan": "PhonePe / GPay / Paytm വഴി സ്കാൻ ചെയ്ത് ഇഷ്ടമുള്ള തുക അയയ്ക്കുക.", "fundName": "പേര് *", "fundMob": "മൊബൈൽ നമ്പർ *", "fundAmt": "ഫണ്ട് തുക (₹) *", "fundUtr": "UTR / ഇടപാട് നമ്പർ *", "fundBtn": "ഫണ്ട് വിവരങ്ങൾ അയയ്ക്കുക", "fundOk": "നന്ദി! നിങ്ങളുടെ ഫണ്ട് വിവരങ്ങൾ അഡ്മിന് ലഭിച്ചു.", "termsTitle": "നിബന്ധനകളും വ്യവസ്ഥകളും അംഗീകരിക്കൽ *", "termsText": "നൽകിയ എല്ലാ വിവരങ്ങളും സത്യമാണ്. ഡ്രൈവർ സേവാ സമിതിയുടെ നിയമങ്ങൾ ഞാൻ അംഗീകരിക്കുന്നു. നിയമങ്ങൾ ലംഘിച്ചാൽ എന്റെ അംഗത്വം റദ്ദാക്കാമെന്ന് എനിക്കറിയാം.", "termsWarn": "സമർപ്പിക്കുന്നതിന് മുമ്പ് നിബന്ധനകളുടെ ബോക്സിൽ ടിക്ക് ചെയ്യുക."}, "mr": {"tabFund": "निधी", "s5": "पेमेंट / निधी *", "payBadge": "सदस्यत्व शुल्क: ₹300 (अनिवार्य)", "payScan": "PhonePe / GPay / Paytm ने QR स्कॅन करून पेमेंट किंवा निधी पाठवा.", "payWarn": "रक्कम आणि UTR नंबरशिवाय अर्ज सबमिट होणार नाही.", "fundTitle": "ट्रस्ट निधी / देणगी", "fundDesc": "कोणीही (सदस्य किंवा इतर) चालक कल्याणासाठी निधी देऊ शकतो.", "fundScan": "PhonePe / GPay / Paytm ने स्कॅन करून आवडीची रक्कम पाठवा.", "fundName": "नाव *", "fundMob": "मोबाईल नंबर *", "fundAmt": "निधी रक्कम (₹) *", "fundUtr": "UTR / व्यवहार क्रमांक *", "fundBtn": "निधी तपशील पाठवा", "fundOk": "धन्यवाद! तुमचा निधी तपशील अॅडमिनकडे पाठवला आहे.", "termsTitle": "अटी व शर्तींची पुष्टी *", "termsText": "मी दिलेली सर्व माहिती खरी आहे. मी ड्रायव्हर सेवा समितीचे नियम मान्य करतो/करते. नियमांचे उल्लंघन केल्यास माझे सदस्यत्व रद्द होऊ शकते याची मला जाणीव आहे.", "termsWarn": "सबमिट करण्यापूर्वी अटी व शर्तींच्या बॉक्समध्ये टिक करा."}, "bn": {"tabFund": "তহবিল", "s5": "পেমেন্ট / ফান্ড *", "payBadge": "সদস্যতা ফি: ₹300 (বাধ্যতামূলক)", "payScan": "PhonePe / GPay / Paytm দিয়ে QR স্ক্যান করে পেমেন্ট বা ফান্ড পাঠান।", "payWarn": "পরিমাণ ও UTR নম্বর ছাড়া আবেদন জমা হবে না।", "fundTitle": "ট্রাস্ট ফান্ড / অনুদান", "fundDesc": "সদস্য বা অ-সদস্য যে কেউ চালকদের কল্যাণে ফান্ড পাঠাতে পারেন।", "fundScan": "PhonePe / GPay / Paytm দিয়ে স্ক্যান করে যে কোনো পরিমাণ পাঠান।", "fundName": "নাম *", "fundMob": "মোবাইল নম্বর *", "fundAmt": "ফান্ডের পরিমাণ (₹) *", "fundUtr": "UTR / লেনদেন নম্বর *", "fundBtn": "ফান্ডের বিবরণ পাঠান", "fundOk": "ধন্যবাদ! আপনার ফান্ডের তথ্য অ্যাডমিনকে পাঠানো হয়েছে।", "termsTitle": "শর্তাবলী নিশ্চিতকরণ *", "termsText": "প্রদত্ত সমস্ত তথ্য সঠিক। আমি ড্রাইভার সেবা সমিতির নিয়মাবলী মেনে চলতে সম্মত। নিয়ম ভঙ্গ করলে আমার সদস্যপদ বাতিল হতে পারে বলে আমি জানি।", "termsWarn": "জমা দেওয়ার আগে শর্তাবলী বক্সে টিক দিন।"}, "gu": {"tabFund": "ફંડ", "s5": "ચુકવણી / ફંડ *", "payBadge": "સભ્યપદ ફી: ₹300 (ફરજિયાત)", "payScan": "PhonePe / GPay / Paytm થી QR સ્કેન કરીને ચુકવણી અથવા ફંડ મોકલો.", "payWarn": "રકમ અને UTR નંબર વિના અરજી સબમિટ થશે નહીં.", "fundTitle": "ટ્રસ્ટ ફંડ / દાન", "fundDesc": "કોઈપણ (સભ્ય કે બિન-સભ્ય) ડ્રાઇવર કલ્યાણ માટે ફંડ આપી શકે છે.", "fundScan": "PhonePe / GPay / Paytm થી સ્કેન કરીને મનગમતી રકમ મોકલો.", "fundName": "નામ *", "fundMob": "મોબાઇલ નંબર *", "fundAmt": "ફંડ રકમ (₹) *", "fundUtr": "UTR / ટ્રાન્ઝેક્શન આઈડી *", "fundBtn": "ફંડ વિગતો મોકલો", "fundOk": "આભાર! તમારી ફંડ વિગતો એડમિનને મોકલી દેવામાં આવી છે.", "termsTitle": "નિયમો અને શરતોની પુષ્ટિ *", "termsText": "આપેલી બધી વિગતો સાચી છે. હું ડ્રાઇવર સેવા સમિતિના નિયમો સાથે સંમત છું. નિયમોનું ઉલ્લંઘન કરવા પર મારી સભ્યપદ રદ થઈ શકે છે તે હું જાણું છું.", "termsWarn": "સબમિટ કરતા પહેલા નિયમો અને શરતોના બોક્સમાં ટિક કરો."}, "or": {"tabFund": "ଫଣ୍ଡ", "s5": "ପେମେଣ୍ଟ / ଫଣ୍ଡ *", "payBadge": "ସଦସ୍ୟତା ଦେୟ: ₹300 (ବାଧ୍ୟତାମୂଳକ)", "payScan": "PhonePe / GPay / Paytm ରେ QR ସ୍କାନ୍ କରି ପେମେଣ୍ଟ କିମ୍ବା ଫଣ୍ଡ ପଠାନ୍ତୁ।", "payWarn": "ରାଶି ଏବଂ UTR ନମ୍ବର ବିନା ଆବେଦନ ସବମିଟ୍ ହେବ ନାହିଁ।", "fundTitle": "ଟ୍ରଷ୍ଟ ଫଣ୍ଡ / ଦାନ", "fundDesc": "ଯେକେହି ଡ୍ରାଇଭର କଲ୍ୟାଣ ପାଇଁ ଫଣ୍ଡ ଦେଇପାରିବେ।", "fundScan": "PhonePe / GPay / Paytm ରେ ସ୍କାନ୍ କରି ଯେକୌଣସି ରାଶି ପଠାନ୍ତୁ।", "fundName": "ନାମ *", "fundMob": "ମୋବାଇଲ୍ ନମ୍ବର *", "fundAmt": "ଫଣ୍ଡ ରାଶି (₹) *", "fundUtr": "UTR / ଟ୍ରାଞ୍ଜାକ୍ସନ୍ ଆଇଡି *", "fundBtn": "ଫଣ୍ଡ ବିବରଣୀ ପଠାନ୍ତୁ", "fundOk": "ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ଫଣ୍ଡ ବିବରଣୀ ଆଡମିନଙ୍କୁ ପଠାଯାଇଛି।", "termsTitle": "ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ସମ୍ମତି *", "termsText": "ଦିଆଯାଇଥିବା ସମସ୍ତ ତଥ୍ୟ ସତ୍ୟ। ମୁଁ ଡ୍ରାଇଭର ସେବା ସମିତିର ନିୟମାବଳୀ ମାନିବାକୁ ସମ୍ମତ। ନିୟମ ଉଲ୍ଲଂଘନ କଲେ ମୋ ସଦସ୍ୟତା ବାତିଲ ହୋଇପାରେ ବୋଲି ମୁଁ ଜାଣେ।", "termsWarn": "ସବମିଟ୍ କରିବା ପୂର୍ବରୁ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ବକ୍ସରେ ଟିକ୍ କରନ୍ତୁ।"}, "pa": {"tabFund": "ਫੰਡ", "s5": "ਭੁਗਤਾਨ / ਫੰਡ *", "payBadge": "ਮੈਂਬਰਸ਼ਿਪ ਫੀਸ: ₹300 (ਜ਼ਰੂਰੀ)", "payScan": "PhonePe / GPay / Paytm ਨਾਲ QR ਸਕੈਨ ਕਰਕੇ ਭੁਗਤਾਨ ਜਾਂ ਫੰਡ ਭੇਜੋ।", "payWarn": "ਰਕਮ ਅਤੇ UTR ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਨਹੀਂ ਹੋਵੇਗੀ।", "fundTitle": "ਟਰੱਸਟ ਫੰਡ / ਦਾਨ", "fundDesc": "ਕੋਈ ਵੀ ਡਰਾਈਵਰ ਭਲਾਈ ਲਈ ਫੰਡ ਦੇ ਸਕਦਾ ਹੈ।", "fundScan": "PhonePe / GPay / Paytm ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਕੋਈ ਵੀ ਰਕਮ ਭੇਜੋ।", "fundName": "ਨਾਮ *", "fundMob": "ਮੋਬਾਈਲ ਨੰਬਰ *", "fundAmt": "ਫੰਡ ਰਕਮ (₹) *", "fundUtr": "UTR / ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ਨੰਬਰ *", "fundBtn": "ਫੰਡ ਵੇਰਵੇ ਭੇਜੋ", "fundOk": "ਧੰਨਵਾਦ! ਤੁਹਾਡੇ ਫੰਡ ਵੇਰਵੇ ਐਡਮਿਨ ਨੂੰ ਭੇਜ ਦਿੱਤੇ ਗਏ ਹਨ।", "termsTitle": "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਪੁਸ਼ਟੀ *", "termsText": "ਦਿੱਤੇ ਗਏ ਸਾਰੇ ਵੇਰਵੇ ਸਹੀ ਹਨ। ਮੈਂ ਡਰਾਈਵਰ ਸੇਵਾ ਸਮਿਤੀ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਸਹਿਮਤ ਹਾਂ। ਨਿਯਮਾਂ ਦੀ ਉਲੰਘਣਾ ਕਰਨ ਉੱਤੇ ਮੇਰੀ ਮੈਂਬਰਸ਼ਿਪ ਰੱਦ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।", "termsWarn": "ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ ਵਾਲੇ ਬਾਕਸ ਉੱਤੇ ਟਿੱਕ ਕਰੋ।"}, "ur": {"tabFund": "فنڈ", "s5": "ادائیگی / فنڈ *", "payBadge": "رکنیت فیس: ₹300 (لازمی)", "payScan": "PhonePe / GPay / Paytm سے QR اسکین کر کے ادائیگی یا فنڈ بھیجیں۔", "payWarn": "رقم اور UTR نمبر کے بغیر درخواست جمع نہیں ہوگی۔", "fundTitle": "ٹرسٹ فنڈ / عطیہ", "fundDesc": "کوئی بھی شخص ڈرائیور فلاح کے لیے فنڈ بھیج سکتا ہے۔", "fundScan": "PhonePe / GPay / Paytm سے اسکین کر کے اپنی مرضی کی رقم بھیجیں۔", "fundName": "نام *", "fundMob": "موبائل نمبر *", "fundAmt": "فنڈ رقم (₹) *", "fundUtr": "UTR / ٹرانزیکشن نمبر *", "fundBtn": "فنڈ تفصیلات بھیجیں", "fundOk": "شکریہ! آپ کی فنڈ تفصیلات ایڈمن کو بھیج دی گئیں۔", "termsTitle": "شرائط و ضوابط کی تصدیق *", "termsText": "دی گئی تمام معلومات درست ہیں۔ میں ڈرائیور سیوا سمیتی کے قوانین سے متفق ہوں۔ قوانین کی خلاف ورزی کرنے پر میری رکنیت منسوخ کی جا سکتی ہے۔", "termsWarn": "جمع کرانے سے پہلے شرائط و ضوابط کے باکس پر نشان لگائیں۔"}};
+    const EXTRA_MEMBER_I18N = {"en": {"tabFund": "Donation", "s5": "Payment / Donation *", "payBadge": "Membership Fee: ₹300 (Mandatory)", "payScan": "Scan QR with PhonePe / GPay / Paytm to send payment or donation.", "payWarn": "Application cannot be submitted without Amount & UTR Number.", "fundTitle": "Donation", "fundDesc": "Anyone (member or non-member) can make a Donation for Driver Welfare.", "fundScan": "Scan with PhonePe / GPay / Paytm to send any amount.", "fundName": "Name *", "fundMob": "Mobile Number *", "fundAmt": "Donation Amount (₹) *", "fundUtr": "UTR / Transaction ID *", "fundBtn": "Submit Donation Details", "fundOk": "Thank you! Your donation details have been sent to Admin.", "termsTitle": "Terms & Conditions Confirmation *", "termsText": "I confirm that all details provided above are true and correct to the best of my knowledge. I agree to abide by the rules & regulations of Driver Seva Samithi, and understand that if I violate them, my membership may be cancelled. ID card will be issued only after Admin verification.", "termsWarn": "Please tick the Terms & Conditions checkbox to submit."}, "te": {"tabFund": "విరాళం", "s5": "పేమెంట్ / విరాళం *", "payBadge": "సభ్యత్వ రుసుము: ₹300 (తప్పనిసరి)", "payScan": "PhonePe / GPay / Paytm తో QR scan చేసి payment లేదా donation పంపండి.", "payWarn": "Amount & UTR Number ఇవ్వకుండా దరఖాస్తు సబ్మిట్ కాదు.", "fundTitle": "విరాళం (Donation)", "fundDesc": "సభ్యులైనా కాకపోయినా ఎవరైనా డ్రైవర్ల సంక్షేమం కోసం విరాళం (Donation) పంపవచ్చు.", "fundScan": "PhonePe / GPay / Paytm తో scan చేసి మీకు ఇష్టమైన amount పంపండి.", "fundName": "పేరు *", "fundMob": "ఫోన్ నంబర్ *", "fundAmt": "విరాళం మొత్తం (₹) *", "fundUtr": "UTR / ట్రాన్సాక్షన్ ఐడి *", "fundBtn": "విరాళం వివరాలు పంపండి", "fundOk": "ధన్యవాదాలు! మీ విరాళం (Donation) వివరాలు అడ్మిన్ గారికి చేరాయి.", "termsTitle": "నియమ నిబంధనల అంగీకారం *", "termsText": "నేను ఇచ్చిన వివరాలన్నీ నిజమైనవి. డ్రైవర్ సేవ సమితి నియమ నిబంధనలను నేను అంగీకరిస్తున్నాను. నిబంధనలను ఉల్లంఘిస్తే నా సభ్యత్వం (Membership) రద్దు చేయవచ్చని నాకు తెలుసు. అడ్మిన్ పరిశీలన తర్వాతే ఐడీ కార్డు జారీ అవుతుంది.", "termsWarn": "దరఖాస్తు పంపడానికి ముందు నియమ నిబంధనల బాక్స్‌లో టిక్ చేయండి."}, "ta": {"tabFund": "நிதி", "s5": "கட்டணம் / நிதி *", "payBadge": "உறுப்பினர் கட்டணம்: ₹300 (கட்டாயம்)", "payScan": "PhonePe / GPay / Paytm மூலம் QR ஸ்கேன் செய்து கட்டணம் அல்லது நிதி அனுப்பவும்.", "payWarn": "தொகை & UTR எண் இல்லாமல் விண்ணப்பம் சமர்ப்பிக்க முடியாது.", "fundTitle": "அறக்கட்டளை நிதி / நன்கொடை", "fundDesc": "உறுப்பினர் அல்லது உறுப்பினர் அல்லாதவர் யாரும் ஓட்டுநர் நலனுக்காக நிதி அளிக்கலாம்.", "fundScan": "PhonePe / GPay / Paytm மூலம் ஸ்கேன் செய்து விருப்பமான தொகையை அனுப்பவும்.", "fundName": "பெயர் *", "fundMob": "கைபேசி எண் *", "fundAmt": "நிதி தொகை (₹) *", "fundUtr": "UTR / பரிவர்த்தனை எண் *", "fundBtn": "நிதி விவரங்களை அனுப்பவும்", "fundOk": "நன்றி! உங்கள் நிதி விவரங்கள் அட்மினுக்கு அனுப்பப்பட்டன.", "termsTitle": "விதிமுறைகள் மற்றும் நிபந்தனைகள் ஒப்புதல் *", "termsText": "நான் வழங்கிய விவரங்கள் அனைத்தும் உண்மையானவை. டிரைவர் சேவா சமிதியின் விதிமுறைகளை ஏற்கிறேன். விதிகளை மீறினால் என் உறுப்பினர் பதவி ரத்து செய்யப்படலாம் என்பதை அறிவேன்.", "termsWarn": "சமர்ப்பிக்கும் முன் விதிமுறைகள் பெட்டியில் டிக் செய்யவும்."}, "hi": {"tabFund": "फंड", "s5": "भुगतान / फंड *", "payBadge": "सदस्यता शुल्क: ₹300 (अनिवार्य)", "payScan": "PhonePe / GPay / Paytm से QR स्कैन करके भुगतान या ट्रस्ट फंड भेजें।", "payWarn": "राशि और UTR नंबर के बिना आवेदन सबमिट नहीं होगा।", "fundTitle": "ट्रस्ट फंड / दान", "fundDesc": "कोई भी (सदस्य या गैर-सदस्य) चालक कल्याण के लिए फंड दे सकता है।", "fundScan": "PhonePe / GPay / Paytm से स्कैन करके अपनी इच्छानुसार राशि भेजें।", "fundName": "नाम *", "fundMob": "मोबाइल नंबर *", "fundAmt": "फंड राशि (₹) *", "fundUtr": "UTR / ट्रांज़ैक्शन आईडी *", "fundBtn": "फंड विवरण भेजें", "fundOk": "धन्यवाद! आपके फंड का विवरण एडमिन को भेज दिया गया है।", "termsTitle": "नियम और शर्तों की पुष्टि *", "termsText": "मैं पुष्टि करता/करती हूँ कि दी गई सभी जानकारी सही है। मैं ड्राइवर सेवा समिति के नियमों से सहमत हूँ। नियमों का उल्लंघन करने पर मेरी सदस्यता रद्द की जा सकती है। आईडी कार्ड एडमिन सत्यापन के बाद ही जारी होगा।", "termsWarn": "सबमिट करने से पहले नियम और शर्तों के बॉक्स पर टिक करें।"}, "kn": {"tabFund": "ನಿಧಿ", "s5": "ಪಾವತಿ / ನಿಧಿ *", "payBadge": "ಸದಸ್ಯತ್ವ ಶುಲ್ಕ: ₹300 (ಕಡ್ಡಾಯ)", "payScan": "PhonePe / GPay / Paytm ನಿಂದ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿ ಅಥವಾ ನಿಧಿ ಕಳುಹಿಸಿ.", "payWarn": "ಮೊತ್ತ ಮತ್ತು UTR ಸಂಖ್ಯೆ ಇಲ್ಲದೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.", "fundTitle": "ಟ್ರಸ್ಟ್ ನಿಧಿ / ದೇಣಿಗೆ", "fundDesc": "ಸದಸ್ಯರು ಅಥವಾ ಇತರರು ಯಾರಾದರೂ ಚಾಲಕರ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ನಿಧಿ ನೀಡಬಹುದು.", "fundScan": "PhonePe / GPay / Paytm ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಇಷ್ಟವಾದ ಮೊತ್ತ ಕಳುಹಿಸಿ.", "fundName": "ಹೆಸರು *", "fundMob": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ *", "fundAmt": "ನಿಧಿ ಮೊತ್ತ (₹) *", "fundUtr": "UTR / ವಹಿವಾಟು ಸಂಖ್ಯೆ *", "fundBtn": "ನಿಧಿ ವಿವರಗಳನ್ನು ಕಳುಹಿಸಿ", "fundOk": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ನಿಧಿ ವಿವರಗಳು ಅಡ್ಮಿನ್‌ಗೆ ತಲುಪಿವೆ.", "termsTitle": "ನಿಯಮ ಮತ್ತು ಷರತ್ತುಗಳ ಒಪ್ಪಿಗೆ *", "termsText": "ನಾನು ನೀಡಿರುವ ಎಲ್ಲಾ ವಿವರಗಳು ಸತ್ಯವಾಗಿವೆ. ಡ್ರೈವರ್ ಸೇವಾ ಸಮಿತಿಯ ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತೇನೆ. ನಿಯಮಗಳನ್ನು ಉಲ್ಲಂಘಿಸಿದರೆ ನನ್ನ ಸದಸ್ಯತ್ವವನ್ನು ರದ್ದುಗೊಳಿಸಬಹುದು ಎಂದು ನನಗೆ ತಿಳಿದಿದೆ.", "termsWarn": "ಸಲ್ಲಿಸುವ ಮೊದಲು ನಿಯಮ ಮತ್ತು ಷರತ್ತುಗಳ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ."}, "ml": {"tabFund": "ഫണ്ട്", "s5": "പേയ്‌മെന്റ് / ഫണ്ട് *", "payBadge": "അംഗത്വ ഫീസ്: ₹300 (നിർബന്ധം)", "payScan": "PhonePe / GPay / Paytm വഴി QR സ്കാൻ ചെയ്ത് പണമോ ഫണ്ടോ അയയ്ക്കുക.", "payWarn": "തുകയും UTR നമ്പറും ഇല്ലാതെ അപേക്ഷ സമർപ്പിക്കാനാവില്ല.", "fundTitle": "ട്രസ്റ്റ് ഫണ്ട് / സംഭാവന", "fundDesc": "ആർക്കും (അംഗം അല്ലെങ്കിലും) ഡ്രൈവർ ക്ഷേമത്തിനായി ഫണ്ട് നൽകാം.", "fundScan": "PhonePe / GPay / Paytm വഴി സ്കാൻ ചെയ്ത് ഇഷ്ടമുള്ള തുക അയയ്ക്കുക.", "fundName": "പേര് *", "fundMob": "മൊബൈൽ നമ്പർ *", "fundAmt": "ഫണ്ട് തുക (₹) *", "fundUtr": "UTR / ഇടപാട് നമ്പർ *", "fundBtn": "ഫണ്ട് വിവരങ്ങൾ അയയ്ക്കുക", "fundOk": "നന്ദി! നിങ്ങളുടെ ഫണ്ട് വിവരങ്ങൾ അഡ്മിന് ലഭിച്ചു.", "termsTitle": "നിബന്ധനകളും വ്യവസ്ഥകളും അംഗീകരിക്കൽ *", "termsText": "നൽകിയ എല്ലാ വിവരങ്ങളും സത്യമാണ്. ഡ്രൈവർ സേവാ സമിതിയുടെ നിയമങ്ങൾ ഞാൻ അംഗീകരിക്കുന്നു. നിയമങ്ങൾ ലംഘിച്ചാൽ എന്റെ അംഗത്വം റദ്ദാക്കാമെന്ന് എനിക്കറിയാം.", "termsWarn": "സമർപ്പിക്കുന്നതിന് മുമ്പ് നിബന്ധനകളുടെ ബോക്സിൽ ടിക്ക് ചെയ്യുക."}, "mr": {"tabFund": "निधी", "s5": "पेमेंट / निधी *", "payBadge": "सदस्यत्व शुल्क: ₹300 (अनिवार्य)", "payScan": "PhonePe / GPay / Paytm ने QR स्कॅन करून पेमेंट किंवा निधी पाठवा.", "payWarn": "रक्कम आणि UTR नंबरशिवाय अर्ज सबमिट होणार नाही.", "fundTitle": "ट्रस्ट निधी / देणगी", "fundDesc": "कोणीही (सदस्य किंवा इतर) चालक कल्याणासाठी निधी देऊ शकतो.", "fundScan": "PhonePe / GPay / Paytm ने स्कॅन करून आवडीची रक्कम पाठवा.", "fundName": "नाव *", "fundMob": "मोबाईल नंबर *", "fundAmt": "निधी रक्कम (₹) *", "fundUtr": "UTR / व्यवहार क्रमांक *", "fundBtn": "निधी तपशील पाठवा", "fundOk": "धन्यवाद! तुमचा निधी तपशील अॅडमिनकडे पाठवला आहे.", "termsTitle": "अटी व शर्तींची पुष्टी *", "termsText": "मी दिलेली सर्व माहिती खरी आहे. मी ड्रायव्हर सेवा समितीचे नियम मान्य करतो/करते. नियमांचे उल्लंघन केल्यास माझे सदस्यत्व रद्द होऊ शकते याची मला जाणीव आहे.", "termsWarn": "सबमिट करण्यापूर्वी अटी व शर्तींच्या बॉक्समध्ये टिक करा."}, "bn": {"tabFund": "তহবিল", "s5": "পেমেন্ট / ফান্ড *", "payBadge": "সদস্যতা ফি: ₹300 (বাধ্যতামূলক)", "payScan": "PhonePe / GPay / Paytm দিয়ে QR স্ক্যান করে পেমেন্ট বা ফান্ড পাঠান।", "payWarn": "পরিমাণ ও UTR নম্বর ছাড়া আবেদন জমা হবে না।", "fundTitle": "ট্রাস্ট ফান্ড / অনুদান", "fundDesc": "সদস্য বা অ-সদস্য যে কেউ চালকদের কল্যাণে ফান্ড পাঠাতে পারেন।", "fundScan": "PhonePe / GPay / Paytm দিয়ে স্ক্যান করে যে কোনো পরিমাণ পাঠান।", "fundName": "নাম *", "fundMob": "মোবাইল নম্বর *", "fundAmt": "ফান্ডের পরিমাণ (₹) *", "fundUtr": "UTR / লেনদেন নম্বর *", "fundBtn": "ফান্ডের বিবরণ পাঠান", "fundOk": "ধন্যবাদ! আপনার ফান্ডের তথ্য অ্যাডমিনকে পাঠানো হয়েছে।", "termsTitle": "শর্তাবলী নিশ্চিতকরণ *", "termsText": "প্রদত্ত সমস্ত তথ্য সঠিক। আমি ড্রাইভার সেবা সমিতির নিয়মাবলী মেনে চলতে সম্মত। নিয়ম ভঙ্গ করলে আমার সদস্যপদ বাতিল হতে পারে বলে আমি জানি।", "termsWarn": "জমা দেওয়ার আগে শর্তাবলী বক্সে টিক দিন।"}, "gu": {"tabFund": "ફંડ", "s5": "ચુકવણી / ફંડ *", "payBadge": "સભ્યપદ ફી: ₹300 (ફરજિયાત)", "payScan": "PhonePe / GPay / Paytm થી QR સ્કેન કરીને ચુકવણી અથવા ફંડ મોકલો.", "payWarn": "રકમ અને UTR નંબર વિના અરજી સબમિટ થશે નહીં.", "fundTitle": "ટ્રસ્ટ ફંડ / દાન", "fundDesc": "કોઈપણ (સભ્ય કે બિન-સભ્ય) ડ્રાઇવર કલ્યાણ માટે ફંડ આપી શકે છે.", "fundScan": "PhonePe / GPay / Paytm થી સ્કેન કરીને મનગમતી રકમ મોકલો.", "fundName": "નામ *", "fundMob": "મોબાઇલ નંબર *", "fundAmt": "ફંડ રકમ (₹) *", "fundUtr": "UTR / ટ્રાન્ઝેક્શન આઈડી *", "fundBtn": "ફંડ વિગતો મોકલો", "fundOk": "આભાર! તમારી ફંડ વિગતો એડમિનને મોકલી દેવામાં આવી છે.", "termsTitle": "નિયમો અને શરતોની પુષ્ટિ *", "termsText": "આપેલી બધી વિગતો સાચી છે. હું ડ્રાઇવર સેવા સમિતિના નિયમો સાથે સંમત છું. નિયમોનું ઉલ્લંઘન કરવા પર મારી સભ્યપદ રદ થઈ શકે છે તે હું જાણું છું.", "termsWarn": "સબમિટ કરતા પહેલા નિયમો અને શરતોના બોક્સમાં ટિક કરો."}, "or": {"tabFund": "ଫଣ୍ଡ", "s5": "ପେମେଣ୍ଟ / ଫଣ୍ଡ *", "payBadge": "ସଦସ୍ୟତା ଦେୟ: ₹300 (ବାଧ୍ୟତାମୂଳକ)", "payScan": "PhonePe / GPay / Paytm ରେ QR ସ୍କାନ୍ କରି ପେମେଣ୍ଟ କିମ୍ବା ଫଣ୍ଡ ପଠାନ୍ତୁ।", "payWarn": "ରାଶି ଏବଂ UTR ନମ୍ବର ବିନା ଆବେଦନ ସବମିଟ୍ ହେବ ନାହିଁ।", "fundTitle": "ଟ୍ରଷ୍ଟ ଫଣ୍ଡ / ଦାନ", "fundDesc": "ଯେକେହି ଡ୍ରାଇଭର କଲ୍ୟାଣ ପାଇଁ ଫଣ୍ଡ ଦେଇପାରିବେ।", "fundScan": "PhonePe / GPay / Paytm ରେ ସ୍କାନ୍ କରି ଯେକୌଣସି ରାଶି ପଠାନ୍ତୁ।", "fundName": "ନାମ *", "fundMob": "ମୋବାଇଲ୍ ନମ୍ବର *", "fundAmt": "ଫଣ୍ଡ ରାଶି (₹) *", "fundUtr": "UTR / ଟ୍ରାଞ୍ଜାକ୍ସନ୍ ଆଇଡି *", "fundBtn": "ଫଣ୍ଡ ବିବରଣୀ ପଠାନ୍ତୁ", "fundOk": "ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ଫଣ୍ଡ ବିବରଣୀ ଆଡମିନଙ୍କୁ ପଠାଯାଇଛି।", "termsTitle": "ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ସମ୍ମତି *", "termsText": "ଦିଆଯାଇଥିବା ସମସ୍ତ ତଥ୍ୟ ସତ୍ୟ। ମୁଁ ଡ୍ରାଇଭର ସେବା ସମିତିର ନିୟମାବଳୀ ମାନିବାକୁ ସମ୍ମତ। ନିୟମ ଉଲ୍ଲଂଘନ କଲେ ମୋ ସଦସ୍ୟତା ବାତିଲ ହୋଇପାରେ ବୋଲି ମୁଁ ଜାଣେ।", "termsWarn": "ସବମିଟ୍ କରିବା ପୂର୍ବରୁ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ବକ୍ସରେ ଟିକ୍ କରନ୍ତୁ।"}, "pa": {"tabFund": "ਫੰਡ", "s5": "ਭੁਗਤਾਨ / ਫੰਡ *", "payBadge": "ਮੈਂਬਰਸ਼ਿਪ ਫੀਸ: ₹300 (ਜ਼ਰੂਰੀ)", "payScan": "PhonePe / GPay / Paytm ਨਾਲ QR ਸਕੈਨ ਕਰਕੇ ਭੁਗਤਾਨ ਜਾਂ ਫੰਡ ਭੇਜੋ।", "payWarn": "ਰਕਮ ਅਤੇ UTR ਨੰਬਰ ਤੋਂ ਬਿਨਾਂ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਨਹੀਂ ਹੋਵੇਗੀ।", "fundTitle": "ਟਰੱਸਟ ਫੰਡ / ਦਾਨ", "fundDesc": "ਕੋਈ ਵੀ ਡਰਾਈਵਰ ਭਲਾਈ ਲਈ ਫੰਡ ਦੇ ਸਕਦਾ ਹੈ।", "fundScan": "PhonePe / GPay / Paytm ਨਾਲ ਸਕੈਨ ਕਰਕੇ ਕੋਈ ਵੀ ਰਕਮ ਭੇਜੋ।", "fundName": "ਨਾਮ *", "fundMob": "ਮੋਬਾਈਲ ਨੰਬਰ *", "fundAmt": "ਫੰਡ ਰਕਮ (₹) *", "fundUtr": "UTR / ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ਨੰਬਰ *", "fundBtn": "ਫੰਡ ਵੇਰਵੇ ਭੇਜੋ", "fundOk": "ਧੰਨਵਾਦ! ਤੁਹਾਡੇ ਫੰਡ ਵੇਰਵੇ ਐਡਮਿਨ ਨੂੰ ਭੇਜ ਦਿੱਤੇ ਗਏ ਹਨ।", "termsTitle": "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਪੁਸ਼ਟੀ *", "termsText": "ਦਿੱਤੇ ਗਏ ਸਾਰੇ ਵੇਰਵੇ ਸਹੀ ਹਨ। ਮੈਂ ਡਰਾਈਵਰ ਸੇਵਾ ਸਮਿਤੀ ਦੇ ਨਿਯਮਾਂ ਨਾਲ ਸਹਿਮਤ ਹਾਂ। ਨਿਯਮਾਂ ਦੀ ਉਲੰਘਣਾ ਕਰਨ ਉੱਤੇ ਮੇਰੀ ਮੈਂਬਰਸ਼ਿਪ ਰੱਦ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।", "termsWarn": "ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ ਵਾਲੇ ਬਾਕਸ ਉੱਤੇ ਟਿੱਕ ਕਰੋ।"}, "ur": {"tabFund": "فنڈ", "s5": "ادائیگی / فنڈ *", "payBadge": "رکنیت فیس: ₹300 (لازمی)", "payScan": "PhonePe / GPay / Paytm سے QR اسکین کر کے ادائیگی یا فنڈ بھیجیں۔", "payWarn": "رقم اور UTR نمبر کے بغیر درخواست جمع نہیں ہوگی۔", "fundTitle": "ٹرسٹ فنڈ / عطیہ", "fundDesc": "کوئی بھی شخص ڈرائیور فلاح کے لیے فنڈ بھیج سکتا ہے۔", "fundScan": "PhonePe / GPay / Paytm سے اسکین کر کے اپنی مرضی کی رقم بھیجیں۔", "fundName": "نام *", "fundMob": "موبائل نمبر *", "fundAmt": "فنڈ رقم (₹) *", "fundUtr": "UTR / ٹرانزیکشن نمبر *", "fundBtn": "فنڈ تفصیلات بھیجیں", "fundOk": "شکریہ! آپ کی فنڈ تفصیلات ایڈمن کو بھیج دی گئیں۔", "termsTitle": "شرائط و ضوابط کی تصدیق *", "termsText": "دی گئی تمام معلومات درست ہیں۔ میں ڈرائیور سیوا سمیتی کے قوانین سے متفق ہوں۔ قوانین کی خلاف ورزی کرنے پر میری رکنیت منسوخ کی جا سکتی ہے۔", "termsWarn": "جمع کرانے سے پہلے شرائط و ضوابط کے باکس پر نشان لگائیں۔"}};
     function ebi(code, key) {
       const en = EXTRA_MEMBER_I18N.en[key] || "";
       if (code === "en") return en;
@@ -1685,7 +1765,7 @@
       const fa = document.getElementById("fAmount").value.trim();
       const fu = document.getElementById("fUtr").value.trim().toUpperCase();
       if (!fn || fm.length < 10 || !fa || Number(fa) <= 0 || !fu) {
-        showToast("⚠️ Name, 10-digit Mobile, Fund Amount & UTR తప్పనిసరి!");
+        showToast("⚠️ Name, 10-digit Mobile, Donation Amount & UTR తప్పనిసరి!");
         return;
       }
       const fundRec = {
@@ -1787,12 +1867,79 @@
       }
     }
 
+    const PAY_ROLE_MAP = {
+      social_worker: {
+        label: "Social Worker",
+        role: "Social Worker",
+        level: "Social Worker",
+        cardTier: "Silver",
+        amount: 300,
+        qrUri: "data:image/png;base64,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",
+        qrFile: "DSS_300_Payment_QR.png",
+        qrTitle: "₹300 Social Worker Payment QR"
+      },
+      mandal_president: {
+        label: "Mandal Level",
+        role: "",
+        level: "Mandal Level",
+        cardTier: "Gold",
+        amount: 500,
+        qrUri: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAAD20lEQVR42u2dTW7rOBCEv7YCODt5TqDcRL6Z7Js5N7FvIO0cQFbNgtSPJ8vBA/iE0ipxmG/RoBrF6mY7xP97DhhggAEGGGCAAQYYYIABfwSAJGlcfj1KfeQP1APQSbr/5yeAVpLkIBpQFqCTJOkG1K+ID7on0UwADJF3ecQBqrRychANKBMwRMQHwDUONCPXT/SopBFqRSvpSZfS9HdEnBxEA3YP6Hp4HHWBOMH3B4C+IyJizvMOogF/BaCeaEa6J6A4w/W03eUOogGFA+rl+DhUusO1FrV0g+4R+ZiYdUkrqXcQDdgp4JokyBmuzSu+XqEh9DhApWgU7QQ/6YNXWnlwEA0oCpDswO1zAZpx1ipJl8wmYP1rte1AA/b1LiQn/L6odSrpiTQtciZ0y/9QSdL6VjiIBpQEqKSe+II2pfXf+32C4/ZPQ8TZQTSgzKw8GyWaaKTLcSNZtpJkpF0TtrOyAbtL65daNCPtE4YDj1TxjIjzK9TDIyIiLii+gKMcRANKTetdzu5HqYdmpJOoZ7G99KFMAO0T9WGxbUCpHkrOynMp56j13Li2ncxHyt4tVQbsVa3XqXMwtRfeoXuyNRhTwWjJ/XPG97tgQHFiewiopCHiRO7JSuWcJLYPS3thUigPV3kM2KnEyQdPcrfKomOS1ThLnOyau0xkQMFbOVV52uebJA/dqnQSTbVPSfe3ApC3sgFFAipdP5M1PqaerIl25Npo3uXDAV5xTk20DqIBuzx4zrpE6eC5vfHT5bS+Xnk7WqEYUPZWZnYRm+yVT1ls00xLXT8rFG9lAwo+N0p6ArEYg3OmpkmrepZFtsYN2CXgFXoEvCI+6fSKL+iGyDcoAN0VZ4DQ99yM5SAaUKqHQjMmGbIdItFu27XylTcX7w3Ys1oHdK90O24keX6ybm+Xk6j7Ew0oOK2rJ7vemwsQq6/yS767eG9AqR6KtLnNlrvG3w+eT7q3CVjeygbs3ITpFmt8bbXN99q6pNFvtsYNKDitr63hPe/W+KXW9rImTusGlAuolqwsRSN9f3D9hOEweyipm/B6imXEoacXGrBfDwVId5KXrvGe5QbFWkGqdEv32pzWDSgRsB1KO+WuceoJXhGndEWz3sxa8ZwsA/YLWKbaMkTEcWONU6cs/qTrlYdpOYgGFHzwhEq349JeuFjjl1W8LDMS7aEYUD7g2qxd43MfCo2kIS7LojU5O4gG7ATw8S5DkkKBauw6grmRRWmwLUPQ3MXPp4Z/JgfRgBIB61BagOYnLmxmTyzT4EL3V1okp3UDigKEv1HWAAMMMMAAAwwwwAADCgX8CyNI0uwXRVywAAAAAElFTkSuQmCC",
+        qrFile: "DSS_500_Payment_QR.png",
+        qrTitle: "₹500 Mandal Level Payment QR"
+      },
+      district_president: {
+        label: "District Level",
+        role: "",
+        level: "District Level",
+        cardTier: "Platinum",
+        amount: 1000,
+        qrUri: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAAD6ElEQVR42u2dQY6zOBCFX4WW6J1zA3ITsptjYW6W3CS5AeyCBLxZlA3038vRSB7msUk6oG9RKkrPVc9uI/7ZdYEAAggggAACCCCAAAII8K8AQJKctz9rxkCSjDURyEfFGAgA7QfdYHxtj7YkSQVRgDIAX+mziwCA518AgPcNgBG8tJMhgACe3/5k5Xmfc1hBFKAwwGhmntfjBc2MjjS7ABX5NrML2g/6q+e7mV0VRAH+BwDazb8Esv9C3xCg3RVEAf5bgG7wz8l+JXC+pSAKUK7YRsjjnj4CqAgQY0UsWWxjAsLqC0YAVBAFOCegNzMzu8MTfrE4GQA8a0bAbl7gxwuw+JMXBVGAogDeDvx5rUDl7cAVqEjXJe0HgP16WEEU4FTvwgwE8gWgJrmimYHaG+IzugF8GfkBAsnZ3wq1xgUotKwP/m2r3TFplW3KA6AbjCQf3l5RWRegxFSOqSrjIEPSwPKgUHzhiZocTKkswBkBi3GA3VLCL3ZLC88/+4nvCxqSH1izpFsKogAlASqaGUn2gXxXfNa0b3AA2skicHCfvL+AyTBWfCiIApS4bgTQZNmdhveAJUsVX8bHpksetXooApz3XegGoPE0H7Z7qZ/I3F6JaUx07CwqiAIUBkh22NFiyK1xvi9oZ2A0u9mhvfKoD8YUBVGA86l1YDELtKuRk8X0wGIRQLPYfbI47mNRSq0LUKBC8fahq/Xouj0Cv9R6DOsmY6RQBCgT0F+B9xee37n/3ZEIueeXO4XuQ7kDco0LcOomDLbNa5zRfZAtLQC5pll9VuuaeApQqEKJgVl8kHxVh+E9B6BZ/+ihKJUFKFlsz16V99Y40PKw2xgwvipVZQHOXda9lfKoGX/ed4WS7IVAdh7qXRCgSMBiSXMnE2xyjadbA46OlIocDaM2QAhw3oXn0Z84uwlxf2jdfqjcP77KNS5AkancDfsSdD20xrOzJQ11Nte4hvcClLrwHMCXWwY9lbkvPL1gt8w6vNW+NgHODAi0dkbrVdy3Kx/cWTA+pizpn98aEwlQsthGMwO+ec1b40lbx8DUGj/mtrZoClCoQtmu6OvG5Br/sXuz213j8qEIcOayDuTtm6+sWvLCM1Vxr/gPaOIpQLGALllMgL7ZDlQB7b6YXXOnsL9uUx65xgU4a1nvXJlnP+2P1ng6hWL/oabUugDlA1JSx8ns6q7x0TX6ZLsna1+CKogClFqV01CH23bltEWzTafBAS3lQxHgxICQ15/91fjaDlTpfDfbDcBkltT6JCOLAMUCjofSLmbbgSq72H4GRmw9FC08BSgMYPqPsgIIIIAAAggggAACCFAo4G9+g8cMifltSQAAAABJRU5ErkJggg==",
+        qrFile: "DSS_1000_Payment_QR.png",
+        qrTitle: "₹1000 District Level Payment QR"
+      },
+      state_level: {
+        label: "State Level",
+        role: "",
+        level: "State Level",
+        cardTier: "Platinum",
+        amount: 1000,
+        qrUri: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAAD6ElEQVR42u2dQY6zOBCFX4WW6J1zA3ITsptjYW6W3CS5AeyCBLxZlA3038vRSB7msUk6oG9RKkrPVc9uI/7ZdYEAAggggAACCCCAAAII8K8AQJKctz9rxkCSjDURyEfFGAgA7QfdYHxtj7YkSQVRgDIAX+mziwCA518AgPcNgBG8tJMhgACe3/5k5Xmfc1hBFKAwwGhmntfjBc2MjjS7ABX5NrML2g/6q+e7mV0VRAH+BwDazb8Esv9C3xCg3RVEAf5bgG7wz8l+JXC+pSAKUK7YRsjjnj4CqAgQY0UsWWxjAsLqC0YAVBAFOCegNzMzu8MTfrE4GQA8a0bAbl7gxwuw+JMXBVGAogDeDvx5rUDl7cAVqEjXJe0HgP16WEEU4FTvwgwE8gWgJrmimYHaG+IzugF8GfkBAsnZ3wq1xgUotKwP/m2r3TFplW3KA6AbjCQf3l5RWRegxFSOqSrjIEPSwPKgUHzhiZocTKkswBkBi3GA3VLCL3ZLC88/+4nvCxqSH1izpFsKogAlASqaGUn2gXxXfNa0b3AA2skicHCfvL+AyTBWfCiIApS4bgTQZNmdhveAJUsVX8bHpksetXooApz3XegGoPE0H7Z7qZ/I3F6JaUx07CwqiAIUBkh22NFiyK1xvi9oZ2A0u9mhvfKoD8YUBVGA86l1YDELtKuRk8X0wGIRQLPYfbI47mNRSq0LUKBC8fahq/Xouj0Cv9R6DOsmY6RQBCgT0F+B9xee37n/3ZEIueeXO4XuQ7kDco0LcOomDLbNa5zRfZAtLQC5pll9VuuaeApQqEKJgVl8kHxVh+E9B6BZ/+ihKJUFKFlsz16V99Y40PKw2xgwvipVZQHOXda9lfKoGX/ed4WS7IVAdh7qXRCgSMBiSXMnE2xyjadbA46OlIocDaM2QAhw3oXn0Z84uwlxf2jdfqjcP77KNS5AkancDfsSdD20xrOzJQ11Nte4hvcClLrwHMCXWwY9lbkvPL1gt8w6vNW+NgHODAi0dkbrVdy3Kx/cWTA+pizpn98aEwlQsthGMwO+ec1b40lbx8DUGj/mtrZoClCoQtmu6OvG5Br/sXuz213j8qEIcOayDuTtm6+sWvLCM1Vxr/gPaOIpQLGALllMgL7ZDlQB7b6YXXOnsL9uUx65xgU4a1nvXJlnP+2P1ng6hWL/oabUugDlA1JSx8ns6q7x0TX6ZLsna1+CKogClFqV01CH23bltEWzTafBAS3lQxHgxICQ15/91fjaDlTpfDfbDcBkltT6JCOLAMUCjofSLmbbgSq72H4GRmw9FC08BSgMYPqPsgIIIIAAAggggAACCFAo4G9+g8cMifltSQAAAABJRU5ErkJggg==",
+        qrFile: "DSS_1000_Payment_QR.png",
+        qrTitle: "₹1000 State Level Payment QR"
+      }
+    };
+    let currentPayRole = PAY_ROLE_MAP.social_worker;
+    function updatePayRoleUI() {
+      const sel = document.getElementById("mPayRoleSelect");
+      const key = sel ? sel.value : "social_worker";
+      const cfg = PAY_ROLE_MAP[key] || PAY_ROLE_MAP.social_worker;
+      currentPayRole = cfg;
+      const qrImg = document.getElementById("mPayQrImg");
+      if (qrImg) {
+        qrImg.src = cfg.qrUri;
+        qrImg.alt = `Driver Seva Samithi ₹${cfg.amount} ${cfg.label} Payment QR`;
+      }
+      const amtEl = document.getElementById("mPayAmount");
+      if (amtEl) amtEl.value = String(cfg.amount);
+      const amtLbl = document.getElementById("mPayAmountLabel");
+      if (amtLbl) amtLbl.textContent = `💰 Membership Fee — ${cfg.label} (₹${cfg.amount}) *`;
+      const badge = document.getElementById("iPayBadge");
+      if (badge) badge.textContent = `💳 ${cfg.label} — ₹${cfg.amount} (తప్పనిసరి / Mandatory)`;
+      const btnSave = document.getElementById("btnSaveQr300");
+      if (btnSave) btnSave.textContent = `⬇️ Save ₹${cfg.amount} QR`;
+      if (typeof refreshExistingPresidents === "function") refreshExistingPresidents();
+    }
+    const _mPayRoleSel = document.getElementById("mPayRoleSelect");
+    if (_mPayRoleSel) _mPayRoleSel.addEventListener("change", updatePayRoleUI);
+
     const _bQr300 = document.getElementById("btnSaveQr300");
-    if (_bQr300) _bQr300.addEventListener("click", () => saveQrCode("data:image/png;base64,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", "DSS_300_Payment_QR.png", "₹300 Membership Payment QR"));
+    if (_bQr300) _bQr300.addEventListener("click", () => saveQrCode(currentPayRole.qrUri, currentPayRole.qrFile, currentPayRole.qrTitle));
     const _bQrFund = document.getElementById("btnSaveQrFund");
-    if (_bQrFund) _bQrFund.addEventListener("click", () => saveQrCode("data:image/png;base64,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", "DSS_Fund_QR.png", "Trust Fund QR (Any Amount)"));
+    if (_bQrFund) _bQrFund.addEventListener("click", () => saveQrCode("data:image/png;base64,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", "DSS_Donation_QR.png", "Donation QR (Any Amount)"));
 
     applyLanguage("te");
+    updatePayRoleUI();
   
     const TID_QR_URI = "data:image/png;base64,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";
     const tidQrImg = new Image();
@@ -1930,7 +2077,7 @@
           "3. Violation of Samithi rules may cancel membership.",
           "4. If found, please return to office or call helpline."
         ],
-        fundTitle: "Scan to Support Driver Welfare Fund"
+        fundTitle: "Scan to Donate for Driver Welfare"
       }
     };
 
@@ -2056,7 +2203,7 @@
         ctx.fillText("EMERGENCY HELPLINE / OFFICE CONTACT", W / 2, 1618);
         ctx.fillStyle = "#ffffff";
         ctx.font = "900 36px Inter, Arial, sans-serif";
-        ctx.fillText("+91 9502020511   |   +91 9505404201", W / 2, 1668);
+        ctx.fillText("+91 9505404201  |  +91 9502780618  |  +91 9502020511", W / 2, 1668);
 
         // Address Footer
         ctx.fillStyle = "#334155";
@@ -2153,6 +2300,7 @@
             apps = data.apps.map(normCloudRec);
             _memberCloudSyncedAt = Date.now();
             saveApps();
+            if (typeof refreshExistingPresidents === "function") refreshExistingPresidents();
           }
         } catch (e) {
           // Fallback silently to local apps cache if offline
@@ -2516,6 +2664,8 @@
         const msg = `🚨 Emergency Road Help Needed!\nMy Live Location: https://maps.google.com/?q=${lat},${lng}\nPlease call me immediately. - DSS Member`;
         document.getElementById("sosWa1").href = `https://wa.me/919502020511?text=${encodeURIComponent(msg)}`;
         document.getElementById("sosWa2").href = `https://wa.me/919505404201?text=${encodeURIComponent(msg)}`;
+        const _sw3 = document.getElementById("sosWa3");
+        if (_sw3) _sw3.href = `https://wa.me/919502780618?text=${encodeURIComponent(msg)}`;
         if (st) st.textContent = "✅ Location attached! Tap 💬 SOS above to send.";
       }, () => {
         if (st) st.textContent = "⚠️ Location permission denied — you can still Call / SOS directly.";
@@ -2553,9 +2703,397 @@
       box.classList.remove("hidden");
     });
 
-    // Check notice right after load & background sync
+    // Live Existing Presidents Lookup (State / District / Mandal)
+    function normDssPlace(s) {
+      return String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    function escPresHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function isMainPresidentRec(r) {
+      if (!r) return false;
+      const st = String(r.status || "").trim().toLowerCase();
+      const rt = String(r.recordType || "").trim().toLowerCase();
+      if (st === "rejected" || st === "fund" || st === "activity" || st === "notice" || rt === "fund") return false;
+      const roleStr = String(r.role || "").trim().toLowerCase();
+      if (!roleStr.includes("president")) return false;
+      if (roleStr.includes("vice") || roleStr.includes("wise") || roleStr.includes("working")) return false;
+      return true;
+    }
+
+    function getExistingPresidentsByScope(stateCode, district, mandal) {
+      const stCode = String(stateCode || "").trim().toUpperCase();
+      const nDist = normDssPlace(district);
+      const nMandal = normDssPlace(mandal);
+      const res = { state: [], district: [], mandal: [] };
+      if (!Array.isArray(apps) || !apps.length) return res;
+
+      for (const r of apps) {
+        if (!isMainPresidentRec(r)) continue;
+        const rState = String(r.state || "").trim().toUpperCase();
+        if (stCode && rState && rState !== stCode) continue;
+        const lvl = String(r.level || "").trim().toLowerCase();
+        const roleStr = String(r.role || "").trim().toLowerCase();
+        const rDist = normDssPlace(r.district);
+        const rMandal = normDssPlace(r.mandal);
+
+        if (lvl.includes("state") || roleStr.includes("state president")) {
+          if (stCode && rState === stCode) res.state.push(r);
+        } else if (lvl.includes("district") || roleStr.includes("district president")) {
+          if (nDist && rDist && rDist === nDist) res.district.push(r);
+        } else if (lvl.includes("mandal") || roleStr.includes("mandal president")) {
+          if (nMandal && rMandal && rMandal === nMandal && (!nDist || !rDist || rDist === nDist)) {
+            res.mandal.push(r);
+          }
+        }
+      }
+      return res;
+    }
+
+    function fmtPresRow(icon, scopeTitle, rec) {
+      const isAppr = String(rec.status || "").toLowerCase() === "approved";
+      const badgeCls = isAppr ? "bg-emerald-100 text-emerald-800" : "bg-amber-200 text-amber-900";
+      const badgeTxt = isAppr ? (rec.idNumber ? `Approved • ${rec.idNumber}` : "Approved") : "Pending Approval";
+      return `<div class="flex flex-wrap items-center justify-between gap-1.5 bg-white/90 border border-amber-200 rounded-xl px-3 py-2">
+        <div class="text-slate-800 font-bold">${icon} <span class="text-slate-600">${escPresHtml(scopeTitle)}:</span> <span class="text-slate-900 font-extrabold">${escPresHtml(rec.name || "Member")}</span></div>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${escPresHtml(badgeTxt)}</span>
+      </div>`;
+    }
+
+    function refreshExistingPresidents() {
+      const stSel = document.getElementById("mStateSelect");
+      const distEl = document.getElementById("mDistrict");
+      const mandalEl = document.getElementById("mMandal");
+      const box = document.getElementById("existingPresidentsBox");
+      const roleSel = document.getElementById("mPayRoleSelect");
+      const roleWarn = document.getElementById("payRolePresWarn");
+
+      const stCode = (stSel && stSel.value) ? stSel.value : (formState.state || "AP");
+      const distRaw = distEl ? distEl.value.trim() : "";
+      const mandalRaw = mandalEl ? mandalEl.value.trim() : "";
+
+      const found = getExistingPresidentsByScope(stCode, distRaw, mandalRaw);
+      const rows = [];
+      found.state.forEach(r => rows.push(fmtPresRow("🏛️", `State President (${stCode})`, r)));
+      found.district.forEach(r => rows.push(fmtPresRow("🏙️", `District President (${distRaw})`, r)));
+      found.mandal.forEach(r => rows.push(fmtPresRow("📍", `Mandal President (${mandalRaw})`, r)));
+
+      if (box) {
+        if (rows.length > 0) {
+          box.className = "rounded-2xl border-2 border-amber-300 bg-amber-50 p-3.5 text-xs space-y-2";
+          box.innerHTML = `<p class="font-extrabold text-amber-950 flex items-center gap-1.5">👑 ఈ ప్రాంతంలో ఇప్పటికే ఉన్న Presidents (Existing Presidents)</p>${rows.join("")}`;
+          box.classList.remove("hidden");
+        } else if (distRaw || mandalRaw) {
+          box.className = "rounded-2xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-900";
+          const target = [mandalRaw, distRaw].filter(Boolean).join(", ");
+          box.textContent = `✅ ${target} (${stCode}) లో ఇంకా President నమోదు కాలేదు (Available).`;
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+        }
+      }
+
+      if (roleWarn && roleSel) {
+        const key = roleSel.value;
+        if (key === "mandal_president" && mandalRaw) {
+          if (found.mandal.length > 0) {
+            const p = found.mandal[0];
+            const st = String(p.status || "").toLowerCase() === "approved" ? (p.idNumber ? `Approved • ${p.idNumber}` : "Approved") : "Pending Approval";
+            roleWarn.className = "mt-2 rounded-xl border-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950";
+            roleWarn.textContent = `⚠️ "${mandalRaw}" మండలానికి ఇప్పటికే President ఉన్నారు: ${p.name || "Member"} (${st}).`;
+            roleWarn.classList.remove("hidden");
+          } else {
+            roleWarn.className = "mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900";
+            roleWarn.textContent = `✅ "${mandalRaw}" Mandal Level — President ప్రస్తుతం ఖాళీగా ఉంది (Available).`;
+            roleWarn.classList.remove("hidden");
+          }
+        } else if (key === "district_president" && distRaw) {
+          if (found.district.length > 0) {
+            const p = found.district[0];
+            const st = String(p.status || "").toLowerCase() === "approved" ? (p.idNumber ? `Approved • ${p.idNumber}` : "Approved") : "Pending Approval";
+            roleWarn.className = "mt-2 rounded-xl border-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950";
+            roleWarn.textContent = `⚠️ "${distRaw}" జిల్లాకు ఇప్పటికే President ఉన్నారు: ${p.name || "Member"} (${st}).`;
+            roleWarn.classList.remove("hidden");
+          } else {
+            roleWarn.className = "mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900";
+            roleWarn.textContent = `✅ "${distRaw}" District Level — President ప్రస్తుతం ఖాళీగా ఉంది (Available).`;
+            roleWarn.classList.remove("hidden");
+          }
+        } else if (key === "state_level" && stCode) {
+          if (found.state.length > 0) {
+            const p = found.state[0];
+            const st = String(p.status || "").toLowerCase() === "approved" ? (p.idNumber ? `Approved • ${p.idNumber}` : "Approved") : "Pending Approval";
+            roleWarn.className = "mt-2 rounded-xl border-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950";
+            roleWarn.textContent = `⚠️ "${stCode}" State Level కు ఇప్పటికే President ఉన్నారు: ${p.name || "Member"} (${st}).`;
+            roleWarn.classList.remove("hidden");
+          } else {
+            roleWarn.className = "mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900";
+            roleWarn.textContent = `✅ "${stCode}" State Level — President ప్రస్తుతం ఖాళీగా ఉంది (Available).`;
+            roleWarn.classList.remove("hidden");
+          }
+        } else {
+          roleWarn.classList.add("hidden");
+          roleWarn.textContent = "";
+        }
+      }
+    }
+
+    ["mStateSelect", "mDistrict", "mMandal"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", refreshExistingPresidents);
+      el.addEventListener("change", () => {
+        refreshExistingPresidents();
+        if (typeof cloudSyncForDupCheck === "function") cloudSyncForDupCheck(false).then(refreshExistingPresidents).catch(()=>{});
+      });
+    });
+
+    // Cascading State -> District -> Mandal -> Village Dropdowns (+ Others + PIN Auto-Load)
+    const DSS_STATE_DISTRICTS = {
+      AP: ["Alluri Sitharama Raju","Anakapalli","Anantapur","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Prakasam","SPSR Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],
+      TG: ["Adilabad","Bhadradri Kothagudem","Hanamkonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Kumuram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"]
+    };
+
+    // Verified Mandals & Villages (NTR District — Official/Census 2011 lists)
+    const DSS_MANDALS = {
+      "NTR": [
+        "Jaggaiahpeta","Jaggaiahpeta Urban (Municipality)",
+        "Nandigama","Nandigama Urban (Municipality)",
+        "Vatsavai","Penuganchiprolu","Chandarlapadu",
+        "Kanchikacherla","Veerullapadu",
+        "Ibrahimpatnam","Kondapalli Urban (Municipality)",
+        "Mylavaram","G. Konduru","A. Konduru","Gampalagudem","Reddigudem",
+        "Tiruvuru","Tiruvuru Urban (Nagar Panchayat)",
+        "Vissannapeta",
+        "Vijayawada Rural","Vijayawada Central","Vijayawada East","Vijayawada North","Vijayawada West"
+      ]
+    };
+
+    function isUrbanSelection(name) {
+      const s = String(name || "").toLowerCase();
+      return /urban|municipality|nagar panchayat|corporation|vijayawada central|vijayawada east|vijayawada north|vijayawada west/.test(s);
+    }
+
+    const DSS_VILLAGES = {
+      "Jaggaiahpeta": [
+        "Annavaram","Anumanchipalle","Balusupadu","Bandipalem","Buchavaram","Budawada",
+        "Chillakallu","Gandrai","Garikapadu","Gowravaram","Jaggayyapeta (Town)","Jayanthipuram",
+        "Kowthavari Agraharam","Malkapuram","Mukteswarapuram","Pochampalle","Ramachandrunipeta",
+        "Ravikampadu","Ravirala","Shermohammedpet","Takkellapadu","Tirumalagiri",
+        "Torraguntapalem","Tripuravaram","Vedadri"
+      ],
+      "Vatsavai": [
+        "Allurupadu","Bhimavaram","China Modugapalle","Chittela","Dabbakupalle","Dechupalem",
+        "Gangavalli","Gopinenipalem","Hasanabada","Indugapalle","Kakaravai","Kambampadu",
+        "Kanneveedu","Lingala","Machinenipalem","Makkapeta","Mangollu","Peda Modugapalle",
+        "Pochavaram","Polampalle","Rebbavaram","Talluru","Vatsavai","Veerabhadrunipalem",
+        "Vemavaram","Vemulanarva"
+      ],
+      "Penuganchiprolu": [
+        "Anigandlapadu","Gummadidurru","Kollikulla","Konakanchi","Lingagudem",
+        "Muchintala @ Bodapadu","Mundlapadu","Nawabpeta","Penuganchiprolu","Sanagapadu",
+        "Subbayagudem","Thotacherla","Venkatapuram"
+      ],
+      "Nandigama": [
+        "Adiviravulapadu","Ambarupeta","Chandapuram","Damuluru","Gollamudi","Ithavaram",
+        "Jonnalagadda","Kanchela","Kethaveeruni Padu","Konathamatmakuru","Konduru",
+        "Kurugantivari Khandrika","Latchapalem","Lingalapadu","Magallu","Munagacherla",
+        "Nandigama","Pallagiri","Pedavaram","Raghavapuram","Ramireddipalle",
+        "Rudravaram","Satyavaram","Somavaram","Thakkellapadu","Torragudipadu"
+      ]
+    };
+
+    function fillSelectWithOther(sel, items, placeholder, keepValue) {
+      if (!sel) return;
+      sel.innerHTML = "";
+      const defOpt = document.createElement("option");
+      defOpt.value = "";
+      defOpt.textContent = placeholder;
+      sel.appendChild(defOpt);
+      (items || []).forEach(v => {
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = v;
+        sel.appendChild(o);
+      });
+      const oth = document.createElement("option");
+      oth.value = "__OTHER__";
+      oth.textContent = "Others (Enter manually)";
+      sel.appendChild(oth);
+      if (keepValue && [...sel.options].some(o => o.value === keepValue)) {
+        sel.value = keepValue;
+      }
+    }
+
+    function syncDistrictDropdown() {
+      const stSel = document.getElementById("mStateSelect");
+      const distSel = document.getElementById("mDistrictSelect");
+      const distInp = document.getElementById("mDistrict");
+      if (!distSel || !distInp) return;
+      const st = (stSel && stSel.value) ? stSel.value : (formState.state || "AP");
+      const list = DSS_STATE_DISTRICTS[st] || [];
+      fillSelectWithOther(distSel, list, "-- Select District --");
+      if (list.length === 0) {
+        distSel.value = "__OTHER__";
+        distInp.classList.remove("hidden");
+      } else {
+        distInp.classList.add("hidden");
+        distInp.value = "";
+      }
+      syncMandalDropdown();
+    }
+
+    function syncMandalDropdown() {
+      const distSel = document.getElementById("mDistrictSelect");
+      const distInp = document.getElementById("mDistrict");
+      const mandalSel = document.getElementById("mMandalSelect");
+      const mandalInp = document.getElementById("mMandal");
+      if (!mandalSel || !mandalInp) return;
+      const distName = distSel && distSel.value && distSel.value !== "__OTHER__" ? distSel.value : (distInp ? distInp.value.trim() : "");
+      const list = DSS_MANDALS[distName] || [];
+      fillSelectWithOther(mandalSel, list, "-- Select Mandal --");
+      if (list.length === 0) {
+        mandalSel.value = "__OTHER__";
+        mandalInp.classList.remove("hidden");
+      } else {
+        mandalInp.classList.add("hidden");
+        mandalInp.value = "";
+      }
+      syncVillageDropdown();
+    }
+
+    function syncVillageDropdown(customList) {
+      const mandalSel = document.getElementById("mMandalSelect");
+      const mandalInp = document.getElementById("mMandal");
+      const vilLbl = document.getElementById("mVillageLabel");
+      const vilSel = document.getElementById("mVillageSelect");
+      const vilInp = document.getElementById("mVillageOther");
+      if (!vilSel || !vilInp) return;
+      const mName = mandalSel && mandalSel.value && mandalSel.value !== "__OTHER__" ? mandalSel.value : (mandalInp ? mandalInp.value.trim() : "");
+      const urbanMode = isUrbanSelection(mName) && !Array.isArray(customList);
+
+      if (urbanMode) {
+        if (vilLbl) {
+          vilLbl.textContent = "🏙️ ఏరియా / వార్డ్ / కాలనీ (Area / Ward) *";
+          vilLbl.setAttribute("for", "mVillageOther");
+        }
+        vilSel.classList.add("hidden");
+        vilSel.value = "__OTHER__";
+        vilInp.classList.remove("hidden");
+        vilInp.classList.remove("mt-2");
+        vilInp.placeholder = "ఉదా: Main Road / Ward 5 / Gandhi Nagar";
+        return;
+      }
+
+      if (vilLbl) {
+        vilLbl.textContent = "🏡 గ్రామం (Village / Area) *";
+        vilLbl.setAttribute("for", "mVillageSelect");
+      }
+      vilSel.classList.remove("hidden");
+      vilInp.classList.add("mt-2");
+      vilInp.placeholder = "Enter Village name";
+
+      const list = Array.isArray(customList) ? customList : (DSS_VILLAGES[mName] || []);
+      fillSelectWithOther(vilSel, list, list.length ? "-- Select Village --" : "-- Use PIN Load or Others --");
+      if (list.length === 0) {
+        vilSel.value = "__OTHER__";
+        vilInp.classList.remove("hidden");
+      } else {
+        vilInp.classList.add("hidden");
+        vilInp.value = "";
+      }
+    }
+
+    const _stSelLoc = document.getElementById("mStateSelect");
+    if (_stSelLoc) _stSelLoc.addEventListener("change", syncDistrictDropdown);
+
+    const _dSelLoc = document.getElementById("mDistrictSelect");
+    const _dInpLoc = document.getElementById("mDistrict");
+    if (_dSelLoc && _dInpLoc) {
+      _dSelLoc.addEventListener("change", () => {
+        if (_dSelLoc.value === "__OTHER__") {
+          _dInpLoc.classList.remove("hidden");
+          _dInpLoc.value = "";
+          _dInpLoc.focus();
+        } else {
+          _dInpLoc.classList.add("hidden");
+          _dInpLoc.value = _dSelLoc.value;
+        }
+        syncMandalDropdown();
+        if (typeof refreshExistingPresidents === "function") refreshExistingPresidents();
+      });
+    }
+
+    const _mSelLoc = document.getElementById("mMandalSelect");
+    const _mInpLoc = document.getElementById("mMandal");
+    if (_mSelLoc && _mInpLoc) {
+      _mSelLoc.addEventListener("change", () => {
+        if (_mSelLoc.value === "__OTHER__") {
+          _mInpLoc.classList.remove("hidden");
+          _mInpLoc.value = "";
+          _mInpLoc.focus();
+        } else {
+          _mInpLoc.classList.add("hidden");
+          _mInpLoc.value = _mSelLoc.value;
+        }
+        syncVillageDropdown();
+        if (typeof refreshExistingPresidents === "function") refreshExistingPresidents();
+      });
+      _mInpLoc.addEventListener("input", () => {
+        syncVillageDropdown();
+      });
+    }
+
+    const _vSelLoc = document.getElementById("mVillageSelect");
+    const _vInpLoc = document.getElementById("mVillageOther");
+    if (_vSelLoc && _vInpLoc) {
+      _vSelLoc.addEventListener("change", () => {
+        if (_vSelLoc.value === "__OTHER__") {
+          _vInpLoc.classList.remove("hidden");
+          _vInpLoc.focus();
+        } else {
+          _vInpLoc.classList.add("hidden");
+          _vInpLoc.value = "";
+        }
+      });
+    }
+
+    // Live 6-digit PIN Code Village Loader (India Post API — zero bloat, all India villages)
+    const _btnPinLoad = document.getElementById("btnLoadPinVillages");
+    if (_btnPinLoad) _btnPinLoad.addEventListener("click", async () => {
+      const pinEl = document.getElementById("mPincode");
+      const stEl = document.getElementById("pinLoadStatus");
+      const pin = pinEl ? pinEl.value.replace(/\D/g, "").slice(0, 6) : "";
+      if (pin.length !== 6) {
+        if (stEl) stEl.textContent = "⚠️ 6 అంకెల సరైన PIN Code ఇవ్వండి.";
+        return;
+      }
+      if (stEl) stEl.textContent = "⏳ Loading villages for " + pin + "...";
+      try {
+        const resp = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const arr = await resp.json();
+        const entry = Array.isArray(arr) ? arr[0] : null;
+        if (!entry || entry.Status !== "Success" || !Array.isArray(entry.PostOffice) || !entry.PostOffice.length) {
+          if (stEl) stEl.textContent = "⚠️ ఈ PIN కి villages దొరకలేదు — Others ఎంచుకుని type చేయండి.";
+          return;
+        }
+        const names = [...new Set(entry.PostOffice.map(p => String(p.Name || "").trim()).filter(Boolean))].sort();
+        syncVillageDropdown(names);
+        if (stEl) stEl.textContent = `✅ ${names.length} villages/post offices loaded! (List lo lekapothe Others)`;
+      } catch (e) {
+        if (stEl) stEl.textContent = "⚠️ Internet check cheyandi leda Others select chesi type cheyyandi.";
+      }
+    });
+
+    syncDistrictDropdown();
+
+    // Check notice & existing presidents right after load & background sync
     refreshLiveNoticeBanner();
-    setTimeout(() => { if (typeof cloudSyncForDupCheck === "function") cloudSyncForDupCheck(false).then(refreshLiveNoticeBanner).catch(()=>{}); }, 800);
+    refreshExistingPresidents();
+    setTimeout(() => { if (typeof cloudSyncForDupCheck === "function") cloudSyncForDupCheck(false).then(() => { refreshLiveNoticeBanner(); refreshExistingPresidents(); }).catch(()=>{}); }, 800);
 
   </script>
 </body>
