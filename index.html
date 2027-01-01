@@ -353,6 +353,9 @@
           <span id="submittedSummary" class="font-bold text-emerald-800"></span>
         </div>
       </div>
+      <button id="btnOpenTicketModal" type="button" class="no-print w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 active:scale-[0.99] border border-indigo-200 text-indigo-900 text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>📩</span><span>Help / Complaint Ticket (సహాయం / ఫిర్యాదు)</span>
+      </button>
     </section>
 
     <!-- TAB: PUBLIC FUND / DONATION (Members & Non-Members) -->
@@ -3095,6 +3098,136 @@
     refreshExistingPresidents();
     setTimeout(() => { if (typeof cloudSyncForDupCheck === "function") cloudSyncForDupCheck(false).then(() => { refreshLiveNoticeBanner(); refreshExistingPresidents(); }).catch(()=>{}); }, 800);
 
+  </script>
+
+  <!-- Help / Complaint Ticket Modal (Member -> Admin) -->
+  <div id="ticketModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">📩 Help / Complaint Ticket</h3>
+          <p class="text-[11px] text-indigo-100 font-semibold">సహాయం, కార్డు సవరణ లేదా ఫిర్యాదు పంపండి</p>
+        </div>
+        <button id="btnCloseTicketModal" type="button" class="text-2xl leading-none font-bold text-white/90 hover:text-white cursor-pointer">×</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs">
+        <div id="ticketFormWrap" class="space-y-2.5">
+          <div>
+            <label for="tktCategory" class="block font-bold text-slate-700 mb-1">విషయం (Category) *</label>
+            <select id="tktCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800">
+              <option value="Card Correction">🪪 Card Correction (Name / Photo / DL)</option>
+              <option value="ID Status Delay">⏳ ID Status Delay (పెండింగ్ ఆలస్యం)</option>
+              <option value="Road / Emergency Help">🚨 Road / Emergency Help</option>
+              <option value="Hospital / Welfare Help">🏥 Hospital / Welfare Help</option>
+              <option value="Donation / Receipt Issue">💚 Donation / Receipt Issue</option>
+              <option value="Suggestion / Complaint">💬 Suggestion / Complaint (ఇతర సమస్య)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="tktName" class="block font-bold text-slate-700 mb-1">మీ పేరు (Name) *</label>
+              <input id="tktName" type="text" placeholder="Full Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+            </div>
+            <div>
+              <label for="tktMobile" class="block font-bold text-slate-700 mb-1">మొబైల్ (10 అంకెలు) *</label>
+              <input id="tktMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+            </div>
+          </div>
+          <div>
+            <label for="tktIdNum" class="block font-bold text-slate-700 mb-1">DSS ID నంబర్ (Optional)</label>
+            <input id="tktIdNum" type="text" placeholder="e.g. DSS AP 085" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold uppercase" />
+          </div>
+          <div>
+            <label for="tktMessage" class="block font-bold text-slate-700 mb-1">సమస్య / వివరాలు (Details) *</label>
+            <textarea id="tktMessage" rows="3" placeholder="మీ సమస్య లేదా కావాల్సిన సహాయాన్ని స్పష్టంగా రాయండి..." class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold"></textarea>
+          </div>
+          <p id="tktErr" class="hidden text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 font-bold"></p>
+          <button id="btnSubmitTicket" type="button" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold shadow cursor-pointer">📨 Submit Ticket (పంపండి)</button>
+        </div>
+        <div id="ticketSuccessWrap" class="hidden text-center space-y-3 py-3">
+          <div class="text-4xl">✅</div>
+          <h4 class="text-base font-black text-emerald-800">Ticket Submitted! (నమోదైంది)</h4>
+          <p class="text-xs font-bold text-slate-700">Ticket ID: <span id="tktSuccessId" class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-black"></span></p>
+          <p class="text-[11px] text-slate-600 font-semibold">మా Admin బృందం త్వరలో మీకు ఫోన్ లేదా WhatsApp లో సంప్రదిస్తారు.</p>
+          <a id="tktWaEscalate" href="#" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">💬 WhatsApp లో కూడా పంపండి</a>
+          <button id="btnNewTicket" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Close / New Ticket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const modal = document.getElementById("ticketModal");
+      const openBtn = document.getElementById("btnOpenTicketModal");
+      const closeBtn = document.getElementById("btnCloseTicketModal");
+      const subBtn = document.getElementById("btnSubmitTicket");
+      const newBtn = document.getElementById("btnNewTicket");
+      const formWrap = document.getElementById("ticketFormWrap");
+      const okWrap = document.getElementById("ticketSuccessWrap");
+      const errBox = document.getElementById("tktErr");
+      if (!modal || !openBtn) return;
+
+      const showErr = (msg) => {
+        if (!errBox) return;
+        if (!msg) { errBox.classList.add("hidden"); errBox.textContent = ""; }
+        else { errBox.classList.remove("hidden"); errBox.textContent = msg; }
+      };
+      const resetForm = () => {
+        formWrap.classList.remove("hidden");
+        okWrap.classList.add("hidden");
+        showErr("");
+        document.getElementById("tktMessage").value = "";
+      };
+
+      openBtn.addEventListener("click", () => {
+        resetForm();
+        modal.classList.remove("hidden");
+      });
+      if (closeBtn) closeBtn.addEventListener("click", () => modal.classList.add("hidden"));
+      if (newBtn) newBtn.addEventListener("click", () => { resetForm(); modal.classList.add("hidden"); });
+
+      if (subBtn) subBtn.addEventListener("click", async () => {
+        showErr("");
+        const category = document.getElementById("tktCategory").value;
+        const name = (document.getElementById("tktName").value || "").trim();
+        const mobile = (document.getElementById("tktMobile").value || "").replace(/\D/g, "").slice(-10);
+        const idNumber = (document.getElementById("tktIdNum").value || "").trim().toUpperCase();
+        const message = (document.getElementById("tktMessage").value || "").trim();
+        if (!name) return showErr("⚠️ దయచేసి మీ పేరు ఎంటర్ చేయండి.");
+        if (mobile.length !== 10) return showErr("⚠️ దయచేసి 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి.");
+        if (!message) return showErr("⚠️ దయచేసి సమస్య / వివరాలు రాయండి.");
+
+        const uid = "TKT-" + Date.now().toString(36).toUpperCase().slice(-6) + "-" + Math.floor(10 + Math.random() * 89);
+        const record = {
+          uid,
+          status: "ticket",
+          ticketStatus: "Open",
+          category,
+          name,
+          mobile,
+          idNumber,
+          message,
+          role: category,
+          createdAt: new Date().toISOString()
+        };
+        subBtn.disabled = true;
+        const origTxt = subBtn.textContent;
+        subBtn.textContent = "⏳ Sending...";
+        try {
+          if (typeof cloudSaveRecord === "function") await cloudSaveRecord(record);
+          document.getElementById("tktSuccessId").textContent = uid;
+          const waText = `*DSS Support Ticket: ${uid}*\nCategory: ${category}\nName: ${name}\nMobile: ${mobile}${idNumber ? "\nID: " + idNumber : ""}\nDetails: ${message}`;
+          document.getElementById("tktWaEscalate").href = `https://wa.me/919505404201?text=${encodeURIComponent(waText)}`;
+          formWrap.classList.add("hidden");
+          okWrap.classList.remove("hidden");
+        } catch (e) {
+          showErr("⚠️ నెట్‌వర్క్ సమస్య. దయచేసి మళ్లీ ప్రయత్నించండి లేదా WhatsApp లో పంపండి.");
+        } finally {
+          subBtn.disabled = false;
+          subBtn.textContent = origTxt;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
