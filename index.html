@@ -1300,21 +1300,50 @@
     const cardBgImg = new Image();
     cardBgImg.src = CARD_BG_URI;
 
+    function extractCleanVillage(rec) {
+      if (rec && (rec.village || rec.area)) return String(rec.village || rec.area).trim();
+      const raw = String((rec && rec.address) || "").replace(/\[PAY:[^\]]*\]/gi, "").trim();
+      if (!raw) return "";
+      const mandal = String((rec && rec.mandal) || "").trim().toLowerCase();
+      const dist = String((rec && rec.district) || "").trim().toLowerCase();
+      const parts = raw.split(",").map(s => s.trim()).filter(Boolean).filter(p => {
+        const pl = p.toLowerCase();
+        return (!mandal || pl !== mandal) && (!dist || pl !== dist);
+      });
+      return parts.join(", ") || "";
+    }
+
+    function formatCardDesignation(rec) {
+      const role = String((rec && rec.role) || "Social Worker").trim();
+      const lvl = String((rec && rec.level) || "").toLowerCase();
+      const mandal = String((rec && rec.mandal) || "").trim();
+      const district = String((rec && rec.district) || "").trim();
+      const state = String((rec && rec.state) || "").trim();
+      let out = role;
+      if (lvl.includes("mandal") && mandal) {
+        out = `${role}, ${mandal} (M)`;
+      } else if (lvl.includes("district") && district) {
+        out = `${role}, ${district}(D)`;
+      } else if (lvl.includes("state") && state) {
+        out = `${role}, ${state} (S)`;
+      }
+      return out.toUpperCase();
+    }
+
     function formatCardAddress(rec) {
-      const rawAddr = String(rec.address || "").replace(/\[PAY:[^\]]*\]/gi, "").trim();
+      const village = extractCleanVillage(rec);
       const mandal = String(rec.mandal || "").trim();
       const district = String(rec.district || "").trim();
-      // Always show Village, Mandal cleanly (without duplicating)
-      let village = rawAddr;
-      if (village && mandal && village.toLowerCase().includes(mandal.toLowerCase())) {
-        // already includes mandal
-        return village.toUpperCase();
+      const seen = new Set();
+      const parts = [];
+      for (const raw of [village, mandal, district]) {
+        const val = String(raw || "").trim();
+        if (!val) continue;
+        const key = val.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        parts.push(val);
       }
-      if (village && district && village.toLowerCase() === district.toLowerCase()) {
-        village = "";
-      }
-      const parts = [village, mandal].filter(Boolean);
-      if (parts.length === 0 && district) return district.toUpperCase();
       return parts.join(", ").toUpperCase();
     }
 
@@ -1437,7 +1466,7 @@
         // 5. Crisp Member Info Rows (Designation, Mobile, ID Number, DL No., Address [Village, Mandal])
         const addrStr = formatCardAddress(rec);
         const rows = [
-          { icon: "person", bg: "#1d4ed8", label: "Designation", val: String(rec.role || "Social Worker").toUpperCase() },
+          { icon: "person", bg: "#1d4ed8", label: "Designation", val: formatCardDesignation(rec) },
           { icon: "phone", bg: "#16a34a", label: "Mobile No.", val: String(rec.mobile || "") },
           { icon: "id", bg: "#dc2626", label: "ID Number", val: String(rec.idNumber || "") },
           { icon: "dl", bg: "#7c3aed", label: "License No.", val: String(rec.dlNumber || "").toUpperCase() },
